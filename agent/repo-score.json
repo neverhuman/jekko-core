@@ -1,16 +1,16 @@
 {
-  "report_fingerprint": "sha256:67fef9a81252512366ac4f1a1c234b2cb4aae9cd3aed4f066e15931ba48e9737",
-  "input_fingerprint": "sha256:7f10375af9b16caf4998a3127611b0f4bd0b3075635bdce00665fbe455ce08cd",
+  "report_fingerprint": "sha256:9ea6635958f91c31a6e523559ab930e743658e933af1335ef1435521d2c61dd3",
+  "input_fingerprint": "sha256:fc9d8ece1739781e8879707fc13940610de03e4e0314acbb4cb4496076ad4a02",
   "policy_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "manifest_fingerprints": {
-    "owner_map": "sha256:c73536da40be5022445fa04f6bcca178276e2da31e6264c599dc62ade04e6957",
-    "test_map": "sha256:c2ce9044bbf14e67da32c194ac2a4a49400372d2299a41e38b8eab4a4e3747e5",
+    "owner_map": "sha256:20a86ee22210eeb9459e1f26c5428985f4a2d5108b7c7ac1d3a9d2257e0da759",
+    "test_map": "sha256:39e50cd819d0ed8a7ce856adfefa5fb98160db099b51048d6b0974b7e809c19e",
     "generated_zones": "sha256:54f137716336aaf57c21eb007dcec0224389f68ca497bcdb2d40098c3092790b",
     "boundaries": "sha256:d7f6357507cb0691aa160b46cf89eeef35f5e855905df17721f48d44c76643fb",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781139305",
+  "generated_at": "1781139429",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -21,31 +21,26 @@
   "target_stack": "Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service",
   "claimed_conformance_level": "HL3",
   "observed_conformance_level": "HL2",
-  "conformance_decision": "block",
-  "conformance_blockers": [
-    "HLT-003-OWNERLESS-PATH on agent/owner-map.json",
-    "HLT-004-UNMAPPED-PROOF on agent/test-map.json",
-    "HLT-008-FALSE-GREEN-RISK on crates/",
-    "HLT-025-RELEASE-READINESS-GAP on docs/testing.md"
-  ],
+  "conformance_decision": "review",
+  "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781139305",
-  "started_at": "1781139305",
-  "elapsed_ms": 193,
+  "run_id": "1781139429",
+  "started_at": "1781139429",
+  "elapsed_ms": 217,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 76,
-  "raw_score": 76,
+  "score": 80,
+  "raw_score": 80,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
-    "hard_findings": 4,
-    "soft_findings": 6,
+    "hard_findings": 0,
+    "soft_findings": 5,
     "ratchet": {
-      "baseline_score": 76,
+      "baseline_score": 80,
       "allowed_drop": 0,
       "passed": false,
       "score_delta": 0,
@@ -58,7 +53,7 @@
     }
   },
   "git": {
-    "head": "31ff71d",
+    "head": "2764746",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -77,15 +72,12 @@
     ],
     "mode": "advisory",
     "standard_version": "0.9.0",
-    "auditor_version": "1.6.10",
+    "auditor_version": "1.5.1",
     "schema_version": "1.9.0",
     "paper_edition": "2026.05-ed8",
     "target_stack": "rust-ts-vite-react-postgres-bounded-python"
   },
-  "caps_applied": [
-    "release-readiness-gap",
-    "missing-rust-property-or-integration-tests"
-  ],
+  "caps_applied": [],
   "hard_rules": [
     {
       "id": "no-root-agent-instructions",
@@ -276,8 +268,8 @@
     {
       "name": "Ownership and navigation surface",
       "weight": 13,
-      "score": 93,
-      "weighted_points": 12.09,
+      "score": 100,
+      "weighted_points": 13.0,
       "evidence": [
         "root `AGENTS.md` present",
         "owner map present",
@@ -287,20 +279,23 @@
         "reference-profile cell `domain` has local AGENTS.md guidance",
         "reference-profile cell `ops` is canonical",
         "reference-profile cell `ops` has local AGENTS.md guidance",
-        "root `README.md` routes to workspace layout"
+        "root `README.md` routes to workspace layout",
+        "owner map covers audited paths",
+        "test map covers audited paths"
       ],
       "notes": []
     },
     {
       "name": "Contract and boundary integrity",
       "weight": 13,
-      "score": 90,
-      "weighted_points": 11.7,
+      "score": 98,
+      "weighted_points": 12.74,
       "evidence": [
         "contract surface found",
         "generated contract artifacts found",
         "polyglot boundary layout present",
         "boundary manifest present",
+        "Rust typed boundary helpers found",
         "all contract sources have generated zone entries"
       ],
       "notes": []
@@ -308,8 +303,8 @@
     {
       "name": "Proof lanes and test routing",
       "weight": 12,
-      "score": 78,
-      "weighted_points": 9.36,
+      "score": 96,
+      "weighted_points": 11.52,
       "evidence": [
         "one-command setup/validation lane found",
         "deterministic fast lane found",
@@ -317,11 +312,10 @@
         "test/proof routing map present",
         "jankurai audit lane found in CI",
         "web e2e lane present or no web surface",
-        "rendered UX QA lane present or no web surface"
+        "rendered UX QA lane present or no web surface",
+        "Rust property/integration tests present or no Rust surface"
       ],
-      "notes": [
-        "Rust surface lacks property or integration tests"
-      ]
+      "notes": []
     },
     {
       "name": "Security and supply-chain posture",
@@ -365,12 +359,11 @@
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 65,
-      "weighted_points": 5.2,
+      "score": 57,
+      "weighted_points": 4.56,
       "evidence": [
         "ops/observability directory present",
-        "agent-friendly exception pattern found",
-        "repair receipt guidance is documented"
+        "agent-friendly exception pattern found"
       ],
       "notes": []
     },
@@ -479,11 +472,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       },
       {
@@ -506,8 +499,8 @@
         "local_command": "jankurai proof . --changed-from origin/main --out target/jankurai/proof-plan.json --md target/jankurai/proof-plan.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md",
+          "agent/repo-score.json",
+          "agent/repo-score.md",
           "target/jankurai/repair-queue.jsonl"
         ]
       },
@@ -736,11 +729,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       },
       {
@@ -822,11 +815,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       },
       {
@@ -842,11 +835,11 @@
           "mode=auto"
         ],
         "missing": [],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       },
       {
@@ -865,11 +858,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       },
       {
@@ -888,11 +881,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       },
       {
@@ -911,11 +904,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          ".jankurai/repo-score.json",
-          ".jankurai/repo-score.md"
+          "agent/repo-score.json",
+          "agent/repo-score.md"
         ]
       }
     ],
@@ -972,9 +965,9 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T00:55:05.655871646+00:00",
+    "generated_at": "2026-06-11T00:57:09.290040136+00:00",
     "repo": ".",
-    "auditor_version": "1.6.10",
+    "auditor_version": "1.5.1",
     "status": "review",
     "policy": {
       "active_source_only": true,
@@ -1333,93 +1326,6 @@
       "owner": "workspace"
     },
     {
-      "severity": "high",
-      "category": "context",
-      "path": "agent/owner-map.json",
-      "problem": "path `.jankurai/score-history.jsonl` has no owner-map route",
-      "agent_fix": "add the narrowest stable prefix for this path to `agent/owner-map.json`",
-      "evidence": [
-        ".jankurai/score-history.jsonl"
-      ],
-      "check_id": "HLT-003-OWNERLESS-PATH:context",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:4f19710df0a7808bc29a619bf91fc6e1be34b99a193c7a5f98b95c458107314a",
-      "rule_id": "HLT-003-OWNERLESS-PATH",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#ownership-boundaries",
-      "owner": "agent"
-    },
-    {
-      "severity": "medium",
-      "category": "proof",
-      "path": "agent/test-map.json",
-      "problem": "`Proof lanes and test routing` scored 78 below the standard floor of 85",
-      "agent_fix": "route each owned path to a deterministic proof command and make the lane executable in CI",
-      "evidence": [
-        "one-command setup/validation lane found",
-        "deterministic fast lane found",
-        "GitHub workflow files present",
-        "test/proof routing map present"
-      ],
-      "check_id": "HLT-004-UNMAPPED-PROOF:proof",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:0155ecfa6c63da8a2b499f758c5ca5684c8958d0e5867d6c970116653348c086",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
-      "owner": "agent"
-    },
-    {
-      "severity": "high",
-      "category": "proof",
-      "path": "agent/test-map.json",
-      "problem": "path `.jankurai/score-history.jsonl` has no test-map proof route",
-      "agent_fix": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
-      "evidence": [
-        ".jankurai/score-history.jsonl"
-      ],
-      "check_id": "HLT-004-UNMAPPED-PROOF:proof",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:4988223b9d455f56367ae0488a3bb8ff390160fe5aa0faaea71734d2e27fa5c6",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
-      "owner": "agent"
-    },
-    {
-      "severity": "high",
-      "category": "test",
-      "path": "crates/",
-      "problem": "Rust surface lacks required property and/or integration tests",
-      "agent_fix": "add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`",
-      "evidence": [
-        "Rust surface detected"
-      ],
-      "check_id": "HLT-008-FALSE-GREEN-RISK:test",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "test",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:8ece7234070a20910736663e65a530625acd16dac7fa57476cfc7c9a74bd745c",
-      "rule_id": "HLT-008-FALSE-GREEN-RISK",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/testing.md",
-      "owner": "tools"
-    },
-    {
       "severity": "medium",
       "category": "data",
       "path": "db/",
@@ -1444,19 +1350,18 @@
       "severity": "medium",
       "category": "observability",
       "path": "docs/testing.md",
-      "problem": "`Observability and repair evidence` scored 65 below the standard floor of 85",
+      "problem": "`Observability and repair evidence` scored 57 below the standard floor of 85",
       "agent_fix": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
       "evidence": [
         "ops/observability directory present",
-        "agent-friendly exception pattern found",
-        "repair receipt guidance is documented"
+        "agent-friendly exception pattern found"
       ],
       "check_id": "HLT-017-OPAQUE-OBSERVABILITY:observability",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
       "rerun_command": "just score",
-      "fingerprint": "sha256:7a762341dffe92b8587097cc2b8dd6e4346f98c7881952f4465cd2c5afa21674",
+      "fingerprint": "sha256:239dbe007e51041332128fdb61472a10a300dd0ac38050e2ee5cdf006358ef47",
       "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
       "tlr": "Repair",
       "lane": "observability",
@@ -1485,29 +1390,6 @@
       "owner": "standard",
       "matched_term": "budget",
       "reason": "unbounded paid work needs budgets and stop conditions"
-    },
-    {
-      "severity": "high",
-      "category": "release",
-      "path": "docs/testing.md",
-      "problem": "release readiness is claimed without complete proof artifacts",
-      "agent_fix": "add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls",
-      "evidence": [
-        "release language found without full launch-gate evidence"
-      ],
-      "check_id": "HLT-025-RELEASE-READINESS-GAP:release",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just check",
-      "fingerprint": "sha256:0f21fe749a193e4585d996dc6d063b41115e23a172c09ba76bba9b549301861b",
-      "rule_id": "HLT-025-RELEASE-READINESS-GAP",
-      "tlr": "Verification",
-      "lane": "release",
-      "docs_url": "docs/testing.md",
-      "owner": "standard",
-      "matched_term": "release readiness",
-      "reason": "launch gates need artifact-backed release evidence"
     }
   ],
   "agent_fix_queue": [
@@ -1522,36 +1404,6 @@
       "why": "`Data truth and workflow safety` scored 50 below the standard floor of 85"
     },
     {
-      "path": "agent/test-map.json",
-      "priority": "high",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
-      "why": "path `.jankurai/score-history.jsonl` has no test-map proof route"
-    },
-    {
-      "path": "crates/",
-      "priority": "high",
-      "rule_id": "HLT-008-FALSE-GREEN-RISK",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "tools",
-      "task": "add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`",
-      "why": "Rust surface lacks required property and/or integration tests"
-    },
-    {
-      "path": "docs/testing.md",
-      "priority": "high",
-      "rule_id": "HLT-025-RELEASE-READINESS-GAP",
-      "tlr": "Verification",
-      "lane": "release",
-      "owner": "standard",
-      "task": "add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls",
-      "why": "release readiness is claimed without complete proof artifacts"
-    },
-    {
       "path": "Justfile",
       "priority": "medium",
       "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
@@ -1560,16 +1412,6 @@
       "owner": "workspace",
       "task": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
       "why": "`Build speed signals` scored 60 below the standard floor of 85"
-    },
-    {
-      "path": "agent/test-map.json",
-      "priority": "medium",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "route each owned path to a deterministic proof command and make the lane executable in CI",
-      "why": "`Proof lanes and test routing` scored 78 below the standard floor of 85"
     },
     {
       "path": "docs/testing.md",
@@ -1589,17 +1431,7 @@
       "lane": "observability",
       "owner": "standard",
       "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "why": "`Observability and repair evidence` scored 65 below the standard floor of 85"
-    },
-    {
-      "path": "agent/owner-map.json",
-      "priority": "high",
-      "rule_id": "HLT-003-OWNERLESS-PATH",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "add the narrowest stable prefix for this path to `agent/owner-map.json`",
-      "why": "path `.jankurai/score-history.jsonl` has no owner-map route"
+      "why": "`Observability and repair evidence` scored 57 below the standard floor of 85"
     },
     {
       "path": ".github/workflows/jankurai.yml",

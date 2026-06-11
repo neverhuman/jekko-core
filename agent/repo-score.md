@@ -7,15 +7,15 @@
 - Target stack ID: `rust-ts-vite-react-postgres-bounded-python`
 - Target stack: `Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service`
 - Repo: `.`
-- Run ID: `1781139305`
-- Started at: `1781139305`
-- Elapsed: `193` ms
+- Run ID: `1781139429`
+- Started at: `1781139429`
+- Elapsed: `217` ms
 - Scope: `full`
-- Raw score: `76`
-- Final score: `76`
+- Raw score: `80`
+- Final score: `80`
 - Decision: `advisory`
 - Minimum score: `85`
-- Caps applied: `release-readiness-gap, missing-rust-property-or-integration-tests`
+- Caps applied: `none`
 
 ## Hard Rule Caps
 
@@ -49,8 +49,8 @@
 | `authz-or-data-isolation-gap` | 78 | no |
 | `input-boundary-gap` | 78 | no |
 | `agent-tool-supply-chain-gap` | 78 | no |
-| `release-readiness-gap` | 80 | yes |
-| `missing-rust-property-or-integration-tests` | 82 | yes |
+| `release-readiness-gap` | 80 | no |
+| `missing-rust-property-or-integration-tests` | 82 | no |
 | `no-agent-friendly-exception-pattern` | 76 | no |
 | `missing-agent-readable-docs` | 80 | no |
 | `streaming-runtime-drift` | 78 | no |
@@ -87,13 +87,13 @@
 
 | Dimension | Weight | Score | Weighted | Evidence |
 | --- | ---: | ---: | ---: | --- |
-| Ownership and navigation surface | 13 | 93 | 12.09 | root `AGENTS.md` present; owner map present |
-| Contract and boundary integrity | 13 | 90 | 11.70 | contract surface found; generated contract artifacts found |
-| Proof lanes and test routing | 12 | 78 | 9.36 | one-command setup/validation lane found; deterministic fast lane found |
+| Ownership and navigation surface | 13 | 100 | 13.00 | root `AGENTS.md` present; owner map present |
+| Contract and boundary integrity | 13 | 98 | 12.74 | contract surface found; generated contract artifacts found |
+| Proof lanes and test routing | 12 | 96 | 11.52 | one-command setup/validation lane found; deterministic fast lane found |
 | Security and supply-chain posture | 12 | 80 | 9.60 | lockfile present; secret or dependency scan tooling found |
 | Code shape and semantic surface | 12 | 90 | 10.80 | largest authored code file: crates/domain/src/lib.rs (55 LOC); copy-code advisory classes found: 1 (advisory only, no score impact) |
 | Data truth and workflow safety | 8 | 50 | 4.00 |  |
-| Observability and repair evidence | 8 | 65 | 5.20 | ops/observability directory present; agent-friendly exception pattern found |
+| Observability and repair evidence | 8 | 57 | 4.56 | ops/observability directory present; agent-friendly exception pattern found |
 | Context economy and agent instructions | 7 | 93 | 6.51 | root `AGENTS.md` present; root `AGENTS.md` stays short |
 | Jankurai tool adoption and CI replacement | 7 | 10 | 0.70 | control-plane files present; applicable=15 |
 | Python containment and polyglot hygiene | 4 | 100 | 4.00 | no Python files in scope |
@@ -134,8 +134,8 @@
 
 | Tool | Category | Mode | Status | Replaced | Artifacts |
 | --- | --- | --- | --- | --- | --- |
-| `audit-ci` | `audit` | `auto` | `missing` | `manual repo scoring, ad hoc score gates` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `proof-routing` | `proof` | `auto` | `missing` | `ad hoc proof lane selection, manual proof receipts` | `.jankurai/repo-score.json, .jankurai/repo-score.md, target/jankurai/repair-queue.jsonl` |
+| `audit-ci` | `audit` | `auto` | `missing` | `manual repo scoring, ad hoc score gates` | `agent/repo-score.json, agent/repo-score.md` |
+| `proof-routing` | `proof` | `auto` | `missing` | `ad hoc proof lane selection, manual proof receipts` | `agent/repo-score.json, agent/repo-score.md, target/jankurai/repair-queue.jsonl` |
 | `proofbind` | `proof` | `auto` | `missing` | `manual changed-surface routing, ad hoc proof obligation lists` | `target/jankurai/proofbind/surface-witness.json, target/jankurai/proofbind/obligations.json` |
 | `proofmark-rust` | `proof` | `auto` | `missing` | `line-only coverage review, manual in-diff mutation review` | `target/jankurai/proofmark/proofmark-receipt.json, target/jankurai/proofmark/proof-receipt.json` |
 | `copy-code` | `audit` | `auto` | `missing` | `ad hoc copy-code review, manual duplication triage` | `target/jankurai/copy-code.json, target/jankurai/copy-code.md` |
@@ -145,15 +145,15 @@
 | `release-bad-behavior` | `release` | `auto` | `missing` | `manual release checklist, ad hoc tag and artifact review, manual provenance review` | `target/jankurai/language-bad-behavior.log` |
 | `ux-qa` | `ux` | `auto` | `not_applicable` | `playwright, axe-core, visual baselines` | `target/jankurai/ux-qa.json` |
 | `db-migration-analyze` | `db` | `auto` | `not_applicable` | `manual migration review` | `target/jankurai/migration-report.json` |
-| `contract-drift` | `contract` | `auto` | `missing` | `handwritten contract drift checks, openapi diff` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `contract-drift` | `contract` | `auto` | `missing` | `handwritten contract drift checks, openapi diff` | `agent/repo-score.json, agent/repo-score.md` |
 | `rust-witness` | `rust` | `auto` | `missing` | `manual witness graphing` | `target/jankurai/rust/witness-graph.json` |
 | `vibe-coverage` | `audit` | `auto` | `not_applicable` | `manual vibe-coding coverage spreadsheet` | `target/jankurai/vibe-coverage.json, target/jankurai/vibe-coverage.md` |
 | `coverage-evidence` | `proof` | `auto` | `not_applicable` | `manual coverage report review, ad hoc mutation survivor review` | `target/jankurai/coverage/coverage-audit.json, target/jankurai/coverage/coverage-audit.md` |
-| `authz-matrix` | `security` | `auto` | `missing` | `manual authz matrix review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `input-boundary` | `security` | `auto` | `not_applicable` | `manual unsafe sink review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `agent-tool-supply` | `security` | `auto` | `missing` | `manual MCP/tool trust review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `release-readiness` | `release` | `auto` | `missing` | `manual launch checklist` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
-| `cost-budget` | `release` | `auto` | `missing` | `manual spend review` | `.jankurai/repo-score.json, .jankurai/repo-score.md` |
+| `authz-matrix` | `security` | `auto` | `missing` | `manual authz matrix review` | `agent/repo-score.json, agent/repo-score.md` |
+| `input-boundary` | `security` | `auto` | `not_applicable` | `manual unsafe sink review` | `agent/repo-score.json, agent/repo-score.md` |
+| `agent-tool-supply` | `security` | `auto` | `missing` | `manual MCP/tool trust review` | `agent/repo-score.json, agent/repo-score.md` |
+| `release-readiness` | `release` | `auto` | `missing` | `manual launch checklist` | `agent/repo-score.json, agent/repo-score.md` |
+| `cost-budget` | `release` | `auto` | `missing` | `manual spend review` | `agent/repo-score.json, agent/repo-score.md` |
 
 ## Boundary Reclassifications
 
@@ -181,47 +181,7 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just fast`
    Fingerprint: `sha256:49dd87b3bb47929ee7676db7afb108c2861b56edf9a1ebe40d26535a1b8717f8`
    Evidence: build acceleration markers found, targeted test/build commands found, locked dependency graph present
-3. `high` `context` `agent/owner-map.json`
-   Rule: `HLT-003-OWNERLESS-PATH`
-   Check: `HLT-003-OWNERLESS-PATH:context` `hard` confidence `0.88`
-   Route: TLR `Context/setup`, lane `fast`, owner `agent`
-   Docs: `agent/JANKURAI_STANDARD.md#ownership-boundaries`
-   Reason: path `.jankurai/score-history.jsonl` has no owner-map route
-   Fix: add the narrowest stable prefix for this path to `agent/owner-map.json`
-   Rerun: `just fast`
-   Fingerprint: `sha256:4f19710df0a7808bc29a619bf91fc6e1be34b99a193c7a5f98b95c458107314a`
-   Evidence: .jankurai/score-history.jsonl
-4. `medium` `proof` `agent/test-map.json`
-   Rule: `HLT-004-UNMAPPED-PROOF`
-   Check: `HLT-004-UNMAPPED-PROOF:proof` `soft` confidence `0.76`
-   Route: TLR `Verification`, lane `fast`, owner `agent`
-   Docs: `agent/JANKURAI_STANDARD.md#proof-lanes`
-   Reason: `Proof lanes and test routing` scored 78 below the standard floor of 85
-   Fix: route each owned path to a deterministic proof command and make the lane executable in CI
-   Rerun: `just fast`
-   Fingerprint: `sha256:0155ecfa6c63da8a2b499f758c5ca5684c8958d0e5867d6c970116653348c086`
-   Evidence: one-command setup/validation lane found, deterministic fast lane found, GitHub workflow files present, test/proof routing map present
-5. `high` `proof` `agent/test-map.json`
-   Rule: `HLT-004-UNMAPPED-PROOF`
-   Check: `HLT-004-UNMAPPED-PROOF:proof` `hard` confidence `0.88`
-   Route: TLR `Verification`, lane `fast`, owner `agent`
-   Docs: `agent/JANKURAI_STANDARD.md#proof-lanes`
-   Reason: path `.jankurai/score-history.jsonl` has no test-map proof route
-   Fix: add the narrowest stable prefix and runnable proof command to `agent/test-map.json`
-   Rerun: `just fast`
-   Fingerprint: `sha256:4988223b9d455f56367ae0488a3bb8ff390160fe5aa0faaea71734d2e27fa5c6`
-   Evidence: .jankurai/score-history.jsonl
-6. `high` `test` `crates/`
-   Rule: `HLT-008-FALSE-GREEN-RISK`
-   Check: `HLT-008-FALSE-GREEN-RISK:test` `hard` confidence `0.88`
-   Route: TLR `Verification`, lane `fast`, owner `tools`
-   Docs: `docs/testing.md`
-   Reason: Rust surface lacks required property and/or integration tests
-   Fix: add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`
-   Rerun: `just fast`
-   Fingerprint: `sha256:8ece7234070a20910736663e65a530625acd16dac7fa57476cfc7c9a74bd745c`
-   Evidence: Rust surface detected
-7. `medium` `data` `db/`
+3. `medium` `data` `db/`
    Rule: `HLT-006-DIRECT-DB-WRONG-LAYER`
    Check: `HLT-006-DIRECT-DB-WRONG-LAYER:data` `soft` confidence `0.76`
    Route: TLR `Contracts/data`, lane `db`, owner `tools`
@@ -231,17 +191,17 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just fast`
    Fingerprint: `sha256:6dc277f838aa42b508c136f6ba666d602ecefe226bc4c238b24388640ee21f82`
    Evidence: Data truth and workflow safety scored 50
-8. `medium` `observability` `docs/testing.md`
+4. `medium` `observability` `docs/testing.md`
    Rule: `HLT-017-OPAQUE-OBSERVABILITY`
    Check: `HLT-017-OPAQUE-OBSERVABILITY:observability` `soft` confidence `0.76`
    Route: TLR `Repair`, lane `observability`, owner `standard`
    Docs: `agent/JANKURAI_STANDARD.md#repair-receipts`
-   Reason: `Observability and repair evidence` scored 65 below the standard floor of 85
+   Reason: `Observability and repair evidence` scored 57 below the standard floor of 85
    Fix: add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
    Rerun: `just score`
-   Fingerprint: `sha256:7a762341dffe92b8587097cc2b8dd6e4346f98c7881952f4465cd2c5afa21674`
-   Evidence: ops/observability directory present, agent-friendly exception pattern found, repair receipt guidance is documented
-9. `medium` `release` `docs/testing.md`
+   Fingerprint: `sha256:239dbe007e51041332128fdb61472a10a300dd0ac38050e2ee5cdf006358ef47`
+   Evidence: ops/observability directory present, agent-friendly exception pattern found
+5. `medium` `release` `docs/testing.md`
    Rule: `HLT-026-COST-BUDGET-GAP`
    Check: `HLT-026-COST-BUDGET-GAP:release` `soft` confidence `0.88`
    Route: TLR `Verification`, lane `release`, owner `standard`
@@ -252,17 +212,6 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just check`
    Fingerprint: `sha256:edd248b7afc24b644107205fa5b84a88103ac4b622009ff9f19b779de8798f59`
    Evidence: cost surface found without budget/stop-condition policy
-10. `high` `release` `docs/testing.md`
-   Rule: `HLT-025-RELEASE-READINESS-GAP`
-   Check: `HLT-025-RELEASE-READINESS-GAP:release` `hard` confidence `0.88`
-   Route: TLR `Verification`, lane `release`, owner `standard`
-   Docs: `docs/testing.md`
-   Matched term: `release readiness`
-   Reason: launch gates need artifact-backed release evidence
-   Fix: add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls
-   Rerun: `just check`
-   Fingerprint: `sha256:0f21fe749a193e4585d996dc6d063b41115e23a172c09ba76bba9b549301861b`
-   Evidence: release language found without full launch-gate evidence
 
 ## Policy
 
@@ -274,21 +223,11 @@ No audited runtime boundary reclassifications declared.
 
 1. `medium` `HLT-006-DIRECT-DB-WRONG-LAYER` `db/` - move durable truth into migrations, constraints, adapters, and application-owned transactions
    Route: `Contracts/data`/`db`
-2. `high` `HLT-004-UNMAPPED-PROOF` `agent/test-map.json` - add the narrowest stable prefix and runnable proof command to `agent/test-map.json`
+2. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Route: `Verification`/`fast`
-3. `high` `HLT-008-FALSE-GREEN-RISK` `crates/` - add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`
-   Route: `Verification`/`fast`
-4. `high` `HLT-025-RELEASE-READINESS-GAP` `docs/testing.md` - add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls
+3. `medium` `HLT-026-COST-BUDGET-GAP` `docs/testing.md` - add explicit budgets, quotas, stop conditions, and kill-switch evidence for paid or unbounded operations
    Route: `Verification`/`release`
-5. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
-   Route: `Verification`/`fast`
-6. `medium` `HLT-004-UNMAPPED-PROOF` `agent/test-map.json` - route each owned path to a deterministic proof command and make the lane executable in CI
-   Route: `Verification`/`fast`
-7. `medium` `HLT-026-COST-BUDGET-GAP` `docs/testing.md` - add explicit budgets, quotas, stop conditions, and kill-switch evidence for paid or unbounded operations
-   Route: `Verification`/`release`
-8. `medium` `HLT-017-OPAQUE-OBSERVABILITY` `docs/testing.md` - add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
+4. `medium` `HLT-017-OPAQUE-OBSERVABILITY` `docs/testing.md` - add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
    Route: `Repair`/`observability`
-9. `high` `HLT-003-OWNERLESS-PATH` `agent/owner-map.json` - add the narrowest stable prefix for this path to `agent/owner-map.json`
-   Route: `Context/setup`/`fast`
-10. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
+5. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
    Route: `Security, secrets, agency`/`security`
