@@ -1,6 +1,6 @@
 # jekko-core Architecture
 
-jekko-core is the core repository in the Jekko split family. The durable
+jekko-core is the shared repository in the Jekko split family. The durable
 source of truth is the Rust library under `src/`; CI and release automation
 are thin shell wrappers under `ops/ci/`.
 

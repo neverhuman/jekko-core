@@ -1,2 +1,1 @@
-# No generated source zones. `agent/repo-score.json` and `agent/repo-score.md`
-# are tracked audit evidence refreshed by `bash ops/ci/jankurai.sh`.
+zone = []

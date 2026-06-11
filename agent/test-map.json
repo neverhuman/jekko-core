@@ -1,5 +1,33 @@
 {
   "tests": {
+    ".agents/": {
+      "command": "just score",
+      "purpose": "verify agent instruction and workflow scaffolding stays visible"
+    },
+    ".claude/": {
+      "command": "just score",
+      "purpose": "verify Claude instruction scaffolding stays visible"
+    },
+    ".cursor/": {
+      "command": "just score",
+      "purpose": "verify Cursor rule scaffolding stays visible"
+    },
+    ".github/copilot-instructions.md": {
+      "command": "just score",
+      "purpose": "verify GitHub copilot instructions stay visible"
+    },
+    ".github/instructions/jankurai.instructions.md": {
+      "command": "just score",
+      "purpose": "verify core instruction guidance stays visible"
+    },
+    ".github/instructions/jankurai-rust.instructions.md": {
+      "command": "just score",
+      "purpose": "verify Rust instruction guidance stays visible"
+    },
+    ".github/instructions/jankurai-web.instructions.md": {
+      "command": "just score",
+      "purpose": "verify web instruction guidance stays visible"
+    },
     ".github/workflows/": {
       "command": "bash scripts/ci-local.sh",
       "purpose": "verify workflow dispatch stays aligned with local CI wrappers"
@@ -16,6 +44,10 @@
       "command": "just fast",
       "purpose": "verify repo instructions stay visible"
     },
+    "CLAUDE.md": {
+      "command": "just score",
+      "purpose": "verify Claude agent guidance stays visible"
+    },
     "Cargo.lock": {
       "command": "just fast",
       "purpose": "verify dependency lock stays in sync"
@@ -24,9 +56,17 @@
       "command": "just fast",
       "purpose": "verify the package manifest stays parseable"
     },
+    "GEMINI.md": {
+      "command": "just score",
+      "purpose": "verify Gemini agent guidance stays visible"
+    },
     "Justfile": {
       "command": "just fast",
       "purpose": "verify lane wrappers stay runnable"
+    },
+    "README-jankurai-scaffold.md": {
+      "command": "jankurai doctor --fail-on critical",
+      "purpose": "verify scaffold marker does not hide missing control-plane files"
     },
     "README.md": {
       "command": "just fast",
@@ -36,9 +76,89 @@
       "command": "bash ops/ci/jankurai.sh",
       "purpose": "verify the Jankurai metadata bundle stays clean"
     },
+    "agent/audit-policy.toml": {
+      "command": "just score",
+      "purpose": "verify audit policy lanes stay routed"
+    },
+    "agent/jankurai-install.toml": {
+      "command": "just score",
+      "purpose": "verify jankurai install metadata stays routed"
+    },
+    "agent/proof-lanes.toml": {
+      "command": "just score",
+      "purpose": "verify proof lanes stay routed"
+    },
+    "agent/security-policy.toml": {
+      "command": "bash ops/ci/security.sh",
+      "purpose": "verify security policy stays operational"
+    },
+    "agent/tool-adoption.toml": {
+      "command": "just score",
+      "purpose": "verify tool adoption metadata stays routed"
+    },
+    "agent/ux-qa.toml": {
+      "command": "just score",
+      "purpose": "verify UX QA metadata stays routed"
+    },
+    "contracts/": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "advisory contract drift scan until project-specific contract checks exist"
+    },
+    "contracts/AGENTS.md": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "verify contract ownership guidance stays routed"
+    },
+    "contracts/README.md": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "verify contract source guidance stays routed"
+    },
+    "contracts/events/": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "verify event contract fixtures stay routed"
+    },
+    "contracts/events/README.md": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "verify event contract fixture notes stay routed"
+    },
+    "contracts/generated/": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "verify generated contract outputs stay routed"
+    },
+    "contracts/generated/README.md": {
+      "command": "jankurai audit . --mode advisory --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
+      "purpose": "verify generated contract guidance stays routed"
+    },
+    "db/": {
+      "command": "jankurai doctor --fail-on critical",
+      "purpose": "advisory database boundary health check"
+    },
+    "db/constraints/": {
+      "command": "jankurai doctor --fail-on critical",
+      "purpose": "advisory constraint-lane health check until DB proof exists"
+    },
+    "db/migrations/": {
+      "command": "jankurai doctor --fail-on critical",
+      "purpose": "advisory control-plane health check until migration tests exist"
+    },
     "docs/": {
       "command": "just fast",
       "purpose": "verify agent-readable docs stay routed"
+    },
+    "docs/agent-native-standard.md": {
+      "command": "just score",
+      "purpose": "verify agent-native standards stay visible"
+    },
+    "docs/architecture.md": {
+      "command": "just score",
+      "purpose": "verify architecture guidance stays routed"
+    },
+    "docs/install.md": {
+      "command": "just score",
+      "purpose": "verify install guidance stays routed"
+    },
+    "docs/release.md": {
+      "command": "just score",
+      "purpose": "verify release guidance stays routed"
     },
     "docs/testing.md": {
       "command": "bash ops/ci/jankurai.sh",
@@ -48,6 +168,14 @@
       "command": "bash scripts/ci-local.sh",
       "purpose": "verify CI wrappers and hooks stay runnable"
     },
+    "ops/ci/security.sh": {
+      "command": "bash ops/ci/security.sh",
+      "purpose": "verify the local security lane stays operational"
+    },
+    "ops/observability/": {
+      "command": "just score",
+      "purpose": "verify observability receipts stay routed"
+    },
     "rust-toolchain.toml": {
       "command": "just fast",
       "purpose": "verify the Rust toolchain pin stays parseable"
@@ -55,6 +183,10 @@
     "scripts/": {
       "command": "bash -n scripts/ci-doctor.sh && bash -n scripts/ci-local.sh",
       "purpose": "verify local CI helper scripts parse"
+    },
+    "tools/": {
+      "command": "bash tools/security-lane.sh",
+      "purpose": "verify the security lane wrapper stays runnable"
     },
     "src/": {
       "command": "just test",
@@ -79,6 +211,14 @@
     "crates/domain/Cargo.toml": {
       "command": "just test",
       "purpose": "verify domain crate manifest stays compiled"
+    },
+    "crates/domain/observability.md": {
+      "command": "just score",
+      "purpose": "verify the domain observability receipt stays routed"
+    },
+    "schemas/repair-queue.schema.json": {
+      "command": "just score",
+      "purpose": "verify the repair queue schema stays routed"
     }
   }
 }
