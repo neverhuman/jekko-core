@@ -1,6 +1,6 @@
 {
-  "report_fingerprint": "sha256:9ea6635958f91c31a6e523559ab930e743658e933af1335ef1435521d2c61dd3",
-  "input_fingerprint": "sha256:fc9d8ece1739781e8879707fc13940610de03e4e0314acbb4cb4496076ad4a02",
+  "report_fingerprint": "sha256:2d53267737e8ffd54839aa531345d69112965d9d180a260c4535b1286ff5459c",
+  "input_fingerprint": "sha256:11d58824f2c8e3c23a7a8e912285662c8c71a792f92deea950c90e5d0107a424",
   "policy_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "manifest_fingerprints": {
     "owner_map": "sha256:20a86ee22210eeb9459e1f26c5428985f4a2d5108b7c7ac1d3a9d2257e0da759",
@@ -10,7 +10,7 @@
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781139429",
+  "generated_at": "1781139516",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -24,9 +24,9 @@
   "conformance_decision": "review",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781139429",
-  "started_at": "1781139429",
-  "elapsed_ms": 217,
+  "run_id": "1781139516",
+  "started_at": "1781139516",
+  "elapsed_ms": 198,
   "scope": {
     "mode": "full",
     "paths": []
@@ -53,7 +53,7 @@
     }
   },
   "git": {
-    "head": "2764746",
+    "head": "0557c8f",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -965,7 +965,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T00:57:09.290040136+00:00",
+    "generated_at": "2026-06-11T00:58:35.821963884+00:00",
     "repo": ".",
     "auditor_version": "1.5.1",
     "status": "review",
