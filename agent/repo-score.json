@@ -1,16 +1,16 @@
 {
-  "report_fingerprint": "sha256:9294e5663eb64988793a2094b133ca8c6f375d1d0adece0d11d46cf3cab0b2c2",
-  "input_fingerprint": "sha256:64a6d2adcec6cfae18e51679770f69c0140a68122925fc937fbf67f2c763d70f",
+  "report_fingerprint": "sha256:67fef9a81252512366ac4f1a1c234b2cb4aae9cd3aed4f066e15931ba48e9737",
+  "input_fingerprint": "sha256:7f10375af9b16caf4998a3127611b0f4bd0b3075635bdce00665fbe455ce08cd",
   "policy_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "manifest_fingerprints": {
-    "owner_map": "sha256:32710c649cf693854cf0489ca052e69f3145b2702166573ceb58fa8fba4d00cd",
-    "test_map": "sha256:30411edc54623aa5fed464e7d68b825890bfd67376652c872f019e564ae26254",
+    "owner_map": "sha256:c73536da40be5022445fa04f6bcca178276e2da31e6264c599dc62ade04e6957",
+    "test_map": "sha256:c2ce9044bbf14e67da32c194ac2a4a49400372d2299a41e38b8eab4a4e3747e5",
     "generated_zones": "sha256:54f137716336aaf57c21eb007dcec0224389f68ca497bcdb2d40098c3092790b",
     "boundaries": "sha256:d7f6357507cb0691aa160b46cf89eeef35f5e855905df17721f48d44c76643fb",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
-  "dirty_worktree": false,
-  "generated_at": "1781139233",
+  "dirty_worktree": true,
+  "generated_at": "1781139305",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -23,28 +23,29 @@
   "observed_conformance_level": "HL2",
   "conformance_decision": "block",
   "conformance_blockers": [
+    "HLT-003-OWNERLESS-PATH on agent/owner-map.json",
+    "HLT-004-UNMAPPED-PROOF on agent/test-map.json",
     "HLT-008-FALSE-GREEN-RISK on crates/",
-    "HLT-017-OPAQUE-OBSERVABILITY on crates/domain",
     "HLT-025-RELEASE-READINESS-GAP on docs/testing.md"
   ],
   "repo": ".",
-  "run_id": "1781139233",
-  "started_at": "1781139233",
-  "elapsed_ms": 240,
+  "run_id": "1781139305",
+  "started_at": "1781139305",
+  "elapsed_ms": 193,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 75,
-  "raw_score": 75,
+  "score": 76,
+  "raw_score": 76,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
-    "hard_findings": 3,
-    "soft_findings": 7,
+    "hard_findings": 4,
+    "soft_findings": 6,
     "ratchet": {
-      "baseline_score": 75,
+      "baseline_score": 76,
       "allowed_drop": 0,
       "passed": false,
       "score_delta": 0,
@@ -57,11 +58,11 @@
     }
   },
   "git": {
-    "head": "05bc361",
+    "head": "31ff71d",
     "base": null,
     "changed_files": 0,
     "mode": "full",
-    "dirty_worktree": false
+    "dirty_worktree": true
   },
   "policy": {
     "path": "./agent/audit-policy.toml",
@@ -76,15 +77,14 @@
     ],
     "mode": "advisory",
     "standard_version": "0.9.0",
-    "auditor_version": "1.5.1",
+    "auditor_version": "1.6.10",
     "schema_version": "1.9.0",
     "paper_edition": "2026.05-ed8",
     "target_stack": "rust-ts-vite-react-postgres-bounded-python"
   },
   "caps_applied": [
     "release-readiness-gap",
-    "missing-rust-property-or-integration-tests",
-    "no-agent-friendly-exception-pattern"
+    "missing-rust-property-or-integration-tests"
   ],
   "hard_rules": [
     {
@@ -276,23 +276,20 @@
     {
       "name": "Ownership and navigation surface",
       "weight": 13,
-      "score": 100,
-      "weighted_points": 13.0,
+      "score": 93,
+      "weighted_points": 12.09,
       "evidence": [
         "root `AGENTS.md` present",
         "owner map present",
         "test/proof routing map present",
         "local `AGENTS.md` file(s)",
         "reference-profile cell `domain` is canonical",
+        "reference-profile cell `domain` has local AGENTS.md guidance",
         "reference-profile cell `ops` is canonical",
         "reference-profile cell `ops` has local AGENTS.md guidance",
-        "root `README.md` routes to workspace layout",
-        "owner map covers audited paths",
-        "test map covers audited paths"
+        "root `README.md` routes to workspace layout"
       ],
-      "notes": [
-        "reference-profile cell `domain` lacks local AGENTS.md guidance"
-      ]
+      "notes": []
     },
     {
       "name": "Contract and boundary integrity",
@@ -349,7 +346,8 @@
       "score": 90,
       "weighted_points": 10.8,
       "evidence": [
-        "largest authored code file: src/lib.rs (54 LOC)",
+        "largest authored code file: crates/domain/src/lib.rs (55 LOC)",
+        "copy-code advisory classes found: 1 (advisory only, no score impact)",
         "authored code stays below hard LOC limits with no shape markers",
         "rust bad-behavior advisory signals: 1",
         "no hard bad-behavior findings across detector-backed language families"
@@ -367,14 +365,14 @@
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 33,
-      "weighted_points": 2.64,
+      "score": 65,
+      "weighted_points": 5.2,
       "evidence": [
-        "ops/observability directory present"
+        "ops/observability directory present",
+        "agent-friendly exception pattern found",
+        "repair receipt guidance is documented"
       ],
-      "notes": [
-        "no agent-friendly exception pattern found"
-      ]
+      "notes": []
     },
     {
       "name": "Context economy and agent instructions",
@@ -481,11 +479,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       },
       {
@@ -508,8 +506,8 @@
         "local_command": "jankurai proof . --changed-from origin/main --out target/jankurai/proof-plan.json --md target/jankurai/proof-plan.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md",
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md",
           "target/jankurai/repair-queue.jsonl"
         ]
       },
@@ -738,11 +736,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       },
       {
@@ -824,11 +822,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       },
       {
@@ -844,11 +842,11 @@
           "mode=auto"
         ],
         "missing": [],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       },
       {
@@ -867,11 +865,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       },
       {
@@ -890,11 +888,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       },
       {
@@ -913,11 +911,11 @@
           "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
-        "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
+        "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
-          "agent/repo-score.json",
-          "agent/repo-score.md"
+          ".jankurai/repo-score.json",
+          ".jankurai/repo-score.md"
         ]
       }
     ],
@@ -974,10 +972,10 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T00:53:52.904694774+00:00",
+    "generated_at": "2026-06-11T00:55:05.655871646+00:00",
     "repo": ".",
-    "auditor_version": "1.5.1",
-    "status": "pass",
+    "auditor_version": "1.6.10",
+    "status": "review",
     "policy": {
       "active_source_only": true,
       "include_tests": false,
@@ -1012,22 +1010,65 @@
       ]
     },
     "summary": {
-      "files_scanned": 38,
+      "files_scanned": 41,
       "files_considered": 2,
       "active_files": 2,
       "exact_file_classes": 0,
       "hard_classes": 0,
-      "warning_classes": 0,
+      "warning_classes": 1,
       "hard_instances": 0,
-      "warning_instances": 0,
-      "duplicate_lines": 0,
-      "duplicate_tokens": 0,
-      "duplicate_bytes": 0,
-      "total_redundant_lines": 0,
-      "total_redundant_tokens": 0,
-      "total_redundant_bytes": 0
+      "warning_instances": 3,
+      "duplicate_lines": 1,
+      "duplicate_tokens": 2,
+      "duplicate_bytes": 20,
+      "total_redundant_lines": 2,
+      "total_redundant_tokens": 4,
+      "total_redundant_bytes": 40
     },
-    "classes": [],
+    "classes": [
+      {
+        "id": "copy-code-body-rust-0a76d27a920f262f",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 2,
+        "duplicate_bytes": 20,
+        "instance_count": 3,
+        "total_redundant_lines": 2,
+        "total_redundant_tokens": 4,
+        "total_redundant_bytes": 40,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "bcf83229c5e78979",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/domain/src/lib.rs",
+            "language": "rust",
+            "start_line": 24,
+            "end_line": 25,
+            "unit_name": "repair_hint"
+          },
+          {
+            "path": "crates/domain/src/lib.rs",
+            "language": "rust",
+            "start_line": 31,
+            "end_line": 32,
+            "unit_name": "common_fixes"
+          },
+          {
+            "path": "crates/domain/src/lib.rs",
+            "language": "rust",
+            "start_line": 48,
+            "end_line": 49,
+            "unit_name": "fmt"
+          }
+        ]
+      }
+    ],
     "notes": [
       "hard classes are limited to exact active-source file matches and substantial exact same-name units",
       "warning classes include same-body different-name units and token/block duplication",
@@ -1038,7 +1079,7 @@
     "applicable_count": 2,
     "canonical_count": 2,
     "noncanonical_count": 0,
-    "guidance_missing_count": 1,
+    "guidance_missing_count": 0,
     "cells": [
       {
         "id": "web",
@@ -1085,10 +1126,10 @@
           "domain/",
           "core/"
         ],
-        "guidance_status": "missing",
+        "guidance_status": "present",
         "owner": "crates/domain",
         "proof_lane": "unit / property tests",
-        "agent_fix": "add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance"
+        "agent_fix": "keep `crates/domain/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
       },
       {
         "id": "application",
@@ -1223,7 +1264,7 @@
           "detected_paths": [
             "crates/domain"
           ],
-          "guidance_status": "missing",
+          "guidance_status": "present",
           "id": "domain",
           "status": "canonical"
         },
@@ -1239,7 +1280,7 @@
           "status": "canonical"
         }
       ],
-      "guidance_missing_count": 1,
+      "guidance_missing_count": 0,
       "noncanonical_count": 0
     }
   },
@@ -1292,6 +1333,27 @@
       "owner": "workspace"
     },
     {
+      "severity": "high",
+      "category": "context",
+      "path": "agent/owner-map.json",
+      "problem": "path `.jankurai/score-history.jsonl` has no owner-map route",
+      "agent_fix": "add the narrowest stable prefix for this path to `agent/owner-map.json`",
+      "evidence": [
+        ".jankurai/score-history.jsonl"
+      ],
+      "check_id": "HLT-003-OWNERLESS-PATH:context",
+      "hardness": "hard",
+      "confidence": 0.88,
+      "evidence_kind": "policy-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:4f19710df0a7808bc29a619bf91fc6e1be34b99a193c7a5f98b95c458107314a",
+      "rule_id": "HLT-003-OWNERLESS-PATH",
+      "tlr": "Context/setup",
+      "lane": "fast",
+      "docs_url": "agent/JANKURAI_STANDARD.md#ownership-boundaries",
+      "owner": "agent"
+    },
+    {
       "severity": "medium",
       "category": "proof",
       "path": "agent/test-map.json",
@@ -1309,6 +1371,27 @@
       "evidence_kind": "policy-manifest",
       "rerun_command": "just fast",
       "fingerprint": "sha256:0155ecfa6c63da8a2b499f758c5ca5684c8958d0e5867d6c970116653348c086",
+      "rule_id": "HLT-004-UNMAPPED-PROOF",
+      "tlr": "Verification",
+      "lane": "fast",
+      "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
+      "owner": "agent"
+    },
+    {
+      "severity": "high",
+      "category": "proof",
+      "path": "agent/test-map.json",
+      "problem": "path `.jankurai/score-history.jsonl` has no test-map proof route",
+      "agent_fix": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
+      "evidence": [
+        ".jankurai/score-history.jsonl"
+      ],
+      "check_id": "HLT-004-UNMAPPED-PROOF:proof",
+      "hardness": "hard",
+      "confidence": 0.88,
+      "evidence_kind": "policy-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:4988223b9d455f56367ae0488a3bb8ff390160fe5aa0faaea71734d2e27fa5c6",
       "rule_id": "HLT-004-UNMAPPED-PROOF",
       "tlr": "Verification",
       "lane": "fast",
@@ -1337,55 +1420,6 @@
       "owner": "tools"
     },
     {
-      "severity": "high",
-      "category": "exceptions",
-      "path": "crates/domain",
-      "problem": "no agent-friendly exception/error pattern was detected",
-      "agent_fix": "define a typed exception surface with purpose, reason, common fixes, docs_url, and repair_hint so the next rerun is local",
-      "evidence": [
-        "route repair work to the next agent",
-        "opaque failures slow local debugging and reruns",
-        "add a typed repair hint; name the common fixes; point at the local docs URL",
-        "docs/testing.md"
-      ],
-      "check_id": "HLT-017-OPAQUE-OBSERVABILITY:exceptions",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:538667a01e35d8e91eae100627364816dd225911862fa2fa1578642af63d4af8",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "docs_url": "agent/JANKURAI_STANDARD.md#repair-receipts",
-      "owner": "tools"
-    },
-    {
-      "severity": "medium",
-      "category": "context",
-      "path": "crates/domain/",
-      "problem": "reference-profile cell `domain` lacks local AGENTS.md guidance",
-      "agent_fix": "add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance",
-      "evidence": [
-        "canonical_path=crates/domain/",
-        "detected_paths=crates/domain",
-        "guidance_status=missing",
-        "owner=crates/domain",
-        "proof_lane=unit / property tests"
-      ],
-      "check_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP:context",
-      "hardness": "soft",
-      "confidence": 0.88,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:ebaac61ee5fba5342b63308e8c7af81e30c2c534eccade909047b0ba965f3d93",
-      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "docs_url": "docs/audit-rubric.md#required-shape",
-      "owner": "workspace"
-    },
-    {
       "severity": "medium",
       "category": "data",
       "path": "db/",
@@ -1410,18 +1444,19 @@
       "severity": "medium",
       "category": "observability",
       "path": "docs/testing.md",
-      "problem": "`Observability and repair evidence` scored 33 below the standard floor of 85",
+      "problem": "`Observability and repair evidence` scored 65 below the standard floor of 85",
       "agent_fix": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
       "evidence": [
         "ops/observability directory present",
-        "no agent-friendly exception pattern found"
+        "agent-friendly exception pattern found",
+        "repair receipt guidance is documented"
       ],
       "check_id": "HLT-017-OPAQUE-OBSERVABILITY:observability",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
       "rerun_command": "just score",
-      "fingerprint": "sha256:f7da901ed8fb6157ff80c7a54e3921d2f37c8b476aa82136b669e55c2b446c7c",
+      "fingerprint": "sha256:7a762341dffe92b8587097cc2b8dd6e4346f98c7881952f4465cd2c5afa21674",
       "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
       "tlr": "Repair",
       "lane": "observability",
@@ -1487,6 +1522,16 @@
       "why": "`Data truth and workflow safety` scored 50 below the standard floor of 85"
     },
     {
+      "path": "agent/test-map.json",
+      "priority": "high",
+      "rule_id": "HLT-004-UNMAPPED-PROOF",
+      "tlr": "Verification",
+      "lane": "fast",
+      "owner": "agent",
+      "task": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
+      "why": "path `.jankurai/score-history.jsonl` has no test-map proof route"
+    },
+    {
       "path": "crates/",
       "priority": "high",
       "rule_id": "HLT-008-FALSE-GREEN-RISK",
@@ -1537,16 +1582,6 @@
       "why": "cost or spend-risk surface lacks budget proof"
     },
     {
-      "path": "crates/domain",
-      "priority": "high",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "owner": "tools",
-      "task": "define a typed exception surface with purpose, reason, common fixes, docs_url, and repair_hint so the next rerun is local",
-      "why": "no agent-friendly exception/error pattern was detected"
-    },
-    {
       "path": "docs/testing.md",
       "priority": "medium",
       "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
@@ -1554,17 +1589,17 @@
       "lane": "observability",
       "owner": "standard",
       "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "why": "`Observability and repair evidence` scored 33 below the standard floor of 85"
+      "why": "`Observability and repair evidence` scored 65 below the standard floor of 85"
     },
     {
-      "path": "crates/domain/",
-      "priority": "medium",
-      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
+      "path": "agent/owner-map.json",
+      "priority": "high",
+      "rule_id": "HLT-003-OWNERLESS-PATH",
       "tlr": "Context/setup",
       "lane": "fast",
-      "owner": "workspace",
-      "task": "add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance",
-      "why": "reference-profile cell `domain` lacks local AGENTS.md guidance"
+      "owner": "agent",
+      "task": "add the narrowest stable prefix for this path to `agent/owner-map.json`",
+      "why": "path `.jankurai/score-history.jsonl` has no owner-map route"
     },
     {
       "path": ".github/workflows/jankurai.yml",
