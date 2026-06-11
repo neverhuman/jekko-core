@@ -1,15 +1,16 @@
 {
-  "report_fingerprint": "sha256:485d41da1b9f35f99f2a990be67cfef834eb2d61cae143feef5b9b82bf053b22",
-  "input_fingerprint": "sha256:94ca7c261fd3060f47f7ca5123a7f72ca713892a55194416a95fd00f2103959d",
+  "report_fingerprint": "sha256:9c19d4ce11b42ea04940735e2a0c46a6c90569a7a4ebc0fe6f7d6aeb65a4f5ec",
+  "input_fingerprint": "sha256:6feb42e777ebad379538a0237cd0b3b1089a946993a43c9dc242bdbcf0b05129",
   "policy_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "manifest_fingerprints": {
-    "owner_map": "sha256:9d9eccc72fe9fb045be16702e32369605b30c4189ca7b12a2e291f4364b42d9c",
-    "test_map": "sha256:b99b997a58ea9e36a65275d2269913973fe4f009220aba98bfe7133c5e762bf1",
+    "owner_map": "sha256:fad03ab5a9e68fdcb80a9495c397747005505ae5b916813d4103f9c394070ede",
+    "test_map": "sha256:12f42d1d0e31397c6c2da5d243b0d3cdd10a2e1ac20dabf7f98c30aa511f7535",
     "generated_zones": "sha256:54f137716336aaf57c21eb007dcec0224389f68ca497bcdb2d40098c3092790b",
+    "boundaries": "sha256:0cf3058825e1f5c5d11fde66f570a6fa78b57b3f6889589af29696cb27eb8e05",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": false,
-  "generated_at": "1781138947",
+  "generated_at": "1781139155",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,45 +26,28 @@
     "HLT-000-SCORE-DIMENSION:audit on .github/workflows",
     "HLT-009-GENERATED-SECURITY on .github/workflows",
     "HLT-016-SUPPLY-CHAIN-DRIFT on .github/workflows",
-    "HLT-042-CI-LOCAL-PARITY on .github/workflows/ci.yml",
-    "HLT-042-CI-LOCAL-PARITY on .github/workflows/ci.yml",
-    "HLT-042-CI-LOCAL-PARITY on .github/workflows/ci.yml",
-    "HLT-042-CI-LOCAL-PARITY on .github/workflows/ci.yml",
-    "HLT-042-CI-LOCAL-PARITY on .github/workflows/ci.yml",
-    "HLT-034-CI-BAD-BEHAVIOR on .github/workflows/ci.yml",
-    "HLT-034-CI-BAD-BEHAVIOR on .github/workflows/ci.yml",
-    "HLT-034-CI-BAD-BEHAVIOR on .github/workflows/jankurai.yml",
-    "HLT-034-CI-BAD-BEHAVIOR on .github/workflows/jankurai.yml",
     "HLT-034-CI-BAD-BEHAVIOR on .gitlab-ci.yml",
-    "HLT-034-CI-BAD-BEHAVIOR on .gitlab-ci.yml",
-    "HLT-034-CI-BAD-BEHAVIOR on .gitlab-ci.yml",
-    "HLT-002-GENERATED-MUTATION on agent/generated-zones.toml",
-    "HLT-002-GENERATED-MUTATION on agent/generated-zones.toml",
-    "HLT-003-OWNERLESS-PATH on agent/owner-map.json",
-    "HLT-004-UNMAPPED-PROOF on agent/test-map.json",
-    "HLT-004-UNMAPPED-PROOF on agent/test-map.json",
-    "HLT-008-FALSE-GREEN-RISK on crates/",
     "HLT-017-OPAQUE-OBSERVABILITY on crates/domain",
     "HLT-025-RELEASE-READINESS-GAP on docs/release.md"
   ],
   "repo": ".",
-  "run_id": "1781138947",
-  "started_at": "1781138947",
-  "elapsed_ms": 32,
+  "run_id": "1781139155",
+  "started_at": "1781139155",
+  "elapsed_ms": 455,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 52,
-  "raw_score": 52,
+  "score": 60,
+  "raw_score": 63,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
-    "hard_findings": 23,
-    "soft_findings": 11,
+    "hard_findings": 6,
+    "soft_findings": 8,
     "ratchet": {
-      "baseline_score": 52,
+      "baseline_score": 60,
       "allowed_drop": 0,
       "passed": false,
       "score_delta": 0,
@@ -76,7 +60,7 @@
     }
   },
   "git": {
-    "head": "b32361b",
+    "head": "16a52e9",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -105,11 +89,8 @@
     "no-secret-or-dependency-scanning-in-ci",
     "no-jankurai-audit-lane-in-ci",
     "release-readiness-gap",
-    "missing-rust-property-or-integration-tests",
     "no-agent-friendly-exception-pattern",
-    "missing-agent-readable-docs",
-    "ci-bad-behavior",
-    "ci-local-parity"
+    "ci-bad-behavior"
   ],
   "hard_rules": [
     {
@@ -301,45 +282,50 @@
     {
       "name": "Ownership and navigation surface",
       "weight": 13,
-      "score": 79,
-      "weighted_points": 10.27,
+      "score": 100,
+      "weighted_points": 13.0,
       "evidence": [
         "root `AGENTS.md` present",
         "owner map present",
         "test/proof routing map present",
+        "local `AGENTS.md` file(s)",
         "reference-profile cell `ops` is canonical",
-        "root `README.md` routes to workspace layout"
+        "reference-profile cell `ops` has local AGENTS.md guidance",
+        "root `README.md` routes to workspace layout",
+        "owner map covers audited paths",
+        "test map covers audited paths"
       ],
-      "notes": [
-        "reference-profile cell `ops` lacks local AGENTS.md guidance"
-      ]
+      "notes": []
     },
     {
       "name": "Contract and boundary integrity",
       "weight": 13,
-      "score": 50,
-      "weighted_points": 6.5,
+      "score": 80,
+      "weighted_points": 10.4,
       "evidence": [
-        "generated contract artifacts found"
+        "contract surface found",
+        "generated contract artifacts found",
+        "boundary manifest present",
+        "all contract sources have generated zone entries"
       ],
       "notes": []
     },
     {
       "name": "Proof lanes and test routing",
       "weight": 12,
-      "score": 52,
-      "weighted_points": 6.24,
+      "score": 70,
+      "weighted_points": 8.4,
       "evidence": [
         "one-command setup/validation lane found",
         "deterministic fast lane found",
         "GitHub workflow files present",
         "test/proof routing map present",
         "web e2e lane present or no web surface",
-        "rendered UX QA lane present or no web surface"
+        "rendered UX QA lane present or no web surface",
+        "Rust property/integration tests present or no Rust surface"
       ],
       "notes": [
         "no jankurai audit lane in CI",
-        "Rust surface lacks property or integration tests",
         "no obvious test automation commands"
       ]
     },
@@ -350,7 +336,8 @@
       "weighted_points": 3.12,
       "evidence": [
         "lockfile present",
-        "ci bad-behavior hard findings: 7"
+        "rust bad-behavior advisory signals: 1",
+        "ci bad-behavior hard findings: 1"
       ],
       "notes": [
         "no explicit security lane found",
@@ -363,9 +350,10 @@
       "score": 75,
       "weighted_points": 9.0,
       "evidence": [
-        "largest authored code file: src/lib.rs (23 LOC)",
+        "largest authored code file: src/lib.rs (54 LOC)",
         "authored code stays below hard LOC limits with no shape markers",
-        "ci bad-behavior hard findings: 7"
+        "rust bad-behavior advisory signals: 1",
+        "ci bad-behavior hard findings: 1"
       ],
       "notes": []
     },
@@ -392,17 +380,17 @@
     {
       "name": "Context economy and agent instructions",
       "weight": 7,
-      "score": 63,
-      "weighted_points": 4.41,
+      "score": 93,
+      "weighted_points": 6.51,
       "evidence": [
         "root `AGENTS.md` present",
         "root `AGENTS.md` stays short",
         "machine-readable routing artifacts present",
-        "root README routes to the right docs"
+        "local instruction files present",
+        "root README routes to the right docs",
+        "core agent-readable docs present"
       ],
-      "notes": [
-        "missing agent-readable docs: docs/architecture.md or docs/boundaries.md, docs/testing.md"
-      ]
+      "notes": []
     },
     {
       "name": "Jankurai tool adoption and CI replacement",
@@ -411,7 +399,7 @@
       "weighted_points": 0.7,
       "evidence": [
         "control-plane files present",
-        "applicable=14",
+        "applicable=15",
         "configured=0",
         "ci_evidence=0",
         "artifact_verified=0"
@@ -451,20 +439,25 @@
     "has_rendered_ux_lane": true,
     "missing_categories": [],
     "evidence": {
-      "accessibility": [],
+      "accessibility": [
+        "agent/repo-score.json",
+        "agent/repo-score.md"
+      ],
       "api_mocks": [],
       "artifact_backed_proof": [],
       "design_tokens": [],
       "geometry_runtime": [],
       "layout_stability": [],
       "playwright_visual": [],
-      "storybook": [],
+      "storybook": [
+        "agent/repo-score.json"
+      ],
       "visual_review": []
     }
   },
   "tool_adoption": {
     "control_plane_present": true,
-    "applicable_count": 14,
+    "applicable_count": 15,
     "configured_count": 0,
     "ci_evidence_count": 0,
     "artifact_verified_count": 0,
@@ -907,15 +900,18 @@
         "id": "cost-budget",
         "category": "release",
         "mode": "auto",
-        "applicable": false,
-        "status": "not_applicable",
+        "applicable": true,
+        "status": "missing",
         "replaced_tools": [
           "manual spend review"
         ],
         "evidence": [
           "mode=auto"
         ],
-        "missing": [],
+        "missing": [
+          "agent/tool-adoption.toml entry",
+          "CI command evidence"
+        ],
         "local_command": "jankurai audit . --mode advisory --json agent/repo-score.json --md agent/repo-score.md",
         "ci_command": "jankurai audit . --mode ratchet --baseline target/jankurai/accepted-baseline.json --json target/jankurai/repo-score.json --md target/jankurai/repo-score.md",
         "artifact_paths": [
@@ -925,7 +921,7 @@
       }
     ],
     "evidence": {
-      "applicable_count": 14,
+      "applicable_count": 15,
       "applicable_tools": [
         "audit-ci",
         "proof-routing",
@@ -940,7 +936,8 @@
         "rust-witness",
         "authz-matrix",
         "agent-tool-supply",
-        "release-readiness"
+        "release-readiness",
+        "cost-budget"
       ],
       "artifact_verified_count": 0,
       "artifact_verified_tools": [],
@@ -965,7 +962,8 @@
       "rust-witness",
       "authz-matrix",
       "agent-tool-supply",
-      "release-readiness"
+      "release-readiness",
+      "cost-budget"
     ]
   },
   "security_evidence": {},
@@ -975,7 +973,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T00:49:07.595441964+00:00",
+    "generated_at": "2026-06-11T00:52:35.331742374+00:00",
     "repo": ".",
     "auditor_version": "1.5.1",
     "status": "pass",
@@ -1013,7 +1011,7 @@
       ]
     },
     "summary": {
-      "files_scanned": 21,
+      "files_scanned": 36,
       "files_considered": 1,
       "active_files": 1,
       "exact_file_classes": 0,
@@ -1039,7 +1037,7 @@
     "applicable_count": 1,
     "canonical_count": 1,
     "noncanonical_count": 0,
-    "guidance_missing_count": 1,
+    "guidance_missing_count": 0,
     "cells": [
       {
         "id": "web",
@@ -1207,10 +1205,10 @@
           "observability/",
           "security/"
         ],
-        "guidance_status": "missing",
+        "guidance_status": "present",
         "owner": "ops",
         "proof_lane": "security lane / workflow lint",
-        "agent_fix": "add `ops/AGENTS.md` with owns / forbidden / proof lane guidance"
+        "agent_fix": "keep `ops/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
       }
     ],
     "evidence": {
@@ -1224,12 +1222,12 @@
             ".github/workflows",
             "ops"
           ],
-          "guidance_status": "missing",
+          "guidance_status": "present",
           "id": "ops",
           "status": "canonical"
         }
       ],
-      "guidance_missing_count": 1,
+      "guidance_missing_count": 0,
       "noncanonical_count": 0
     }
   },
@@ -1241,16 +1239,17 @@
       "problem": "`Code shape and semantic surface` scored 75 below the standard floor of 85",
       "agent_fix": "split large or ambiguous authored code into smaller semantic modules with focused tests",
       "evidence": [
-        "largest authored code file: src/lib.rs (23 LOC)",
+        "largest authored code file: src/lib.rs (54 LOC)",
         "authored code stays below hard LOC limits with no shape markers",
-        "ci bad-behavior hard findings: 7"
+        "rust bad-behavior advisory signals: 1",
+        "ci bad-behavior hard findings: 1"
       ],
       "check_id": "HLT-001-DEAD-MARKER:shape",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:fe20bfc1c417e1f8736f2a7ed2ffe284e2c4507dcba1f391e07eef98bf12bec2",
+      "fingerprint": "sha256:4ad64197f47beda9065f071b82ff38ff4a8196a0324cd0f2c7e66a97706105f2",
       "rule_id": "HLT-001-DEAD-MARKER",
       "tlr": "Entropy",
       "lane": "fast",
@@ -1319,202 +1318,6 @@
       "owner": "ops"
     },
     {
-      "severity": "high",
-      "category": "ci",
-      "path": ".github/workflows/ci.yml",
-      "problem": "ops/ci/lib.sh is missing",
-      "agent_fix": "add ops/ci/lib.sh defining shared helpers and tool version pins",
-      "evidence": [
-        "detector=ci.local-parity.lib-missing",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-042-CI-LOCAL-PARITY:ci",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:1991b318cb68e7d158d2872f47f6e4698eb2aca6768d4d912c31d6f943f74454",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/ci-local.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.local-parity.lib-missing",
-      "reason": "ops/ci/lib.sh is the shared helper module (artifact assertions, tool pins) every lane sources"
-    },
-    {
-      "severity": "high",
-      "category": "ci",
-      "path": ".github/workflows/ci.yml",
-      "problem": "ops/git-hooks/pre-push is missing",
-      "agent_fix": "add ops/git-hooks/pre-push that runs `bash ops/ci/quality-gates.sh` and wire it via `git config core.hooksPath ops/git-hooks`",
-      "evidence": [
-        "detector=ci.local-parity.pre-push-hook-missing",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-042-CI-LOCAL-PARITY:ci",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:6bfbb5bdddc89654f88ac6c8ee166a84a0f6c585adeb94ab8f1e90a0ced148b7",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/ci-local.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.local-parity.pre-push-hook-missing",
-      "reason": "without a mandatory pre-push gate, broken code can be pushed and CI is the first place a failure shows up"
-    },
-    {
-      "severity": "high",
-      "category": "ci",
-      "path": ".github/workflows/ci.yml",
-      "problem": "rust-toolchain.toml is missing",
-      "agent_fix": "add rust-toolchain.toml pinning the channel and required components",
-      "evidence": [
-        "detector=ci.local-parity.toolchain-not-pinned",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-042-CI-LOCAL-PARITY:ci",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:74a357e809d6139da803756394fac01291989a8f4b2b140ca8e27a91e29c46ca",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/ci-local.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.local-parity.toolchain-not-pinned",
-      "reason": "without a pinned toolchain, local and CI Rust versions can drift silently"
-    },
-    {
-      "severity": "high",
-      "category": "ci",
-      "path": ".github/workflows/ci.yml",
-      "problem": "scripts/ci-doctor.sh is missing",
-      "agent_fix": "add scripts/ci-doctor.sh listing every tool the ops/ci scripts depend on",
-      "evidence": [
-        "detector=ci.local-parity.doctor-missing",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-042-CI-LOCAL-PARITY:ci",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:beef8b01b8447985b9c3fb008eb50af0e8f2e58cf64fd1be36c44d4eeb46d602",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/ci-local.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.local-parity.doctor-missing",
-      "reason": "without a doctor script, developers cannot confirm their local environment matches CI"
-    },
-    {
-      "severity": "high",
-      "category": "ci",
-      "path": ".github/workflows/ci.yml",
-      "problem": "scripts/ci-local.sh is missing",
-      "agent_fix": "add scripts/ci-local.sh exposing each CI lane locally",
-      "evidence": [
-        "detector=ci.local-parity.runner-missing",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-042-CI-LOCAL-PARITY:ci",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:65427f2c3aa76a8a34f7a609ea37d0405490203f08708acc06c9374be0e492d9",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/ci-local.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.local-parity.runner-missing",
-      "reason": "scripts/ci-local.sh is the local entry point that delegates to the same ops/ci scripts the workflows call"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".github/workflows/ci.yml",
-      "problem": "workflow is missing concurrency control",
-      "agent_fix": "add workflow-level concurrency with cancel-in-progress",
-      "evidence": [
-        "detector=ci.concurrency.missing",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:a24c7b64ee2aa0f92578e8b6ace712044fff20340149eff7469897b474540b86",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.concurrency.missing",
-      "reason": "workflow can run duplicate stale audits for the same ref"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".github/workflows/ci.yml",
-      "problem": "workflow job is missing timeout-minutes",
-      "agent_fix": "set an explicit timeout-minutes on each job",
-      "evidence": [
-        "detector=ci.timeout.missing",
-        "path=.github/workflows/ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: ci"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:a5cecb437be13c8baefb349ca3cc63121b64e345b0aed9198a65649074c8c87c",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.timeout.missing",
-      "reason": "workflow can run without a checked time bound"
-    },
-    {
       "severity": "medium",
       "category": "security",
       "path": ".github/workflows/jankurai.yml",
@@ -1522,16 +1325,16 @@
       "agent_fix": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
       "evidence": [
         "lockfile present",
-        "ci bad-behavior hard findings: 7",
-        "no explicit security lane found",
-        "CI does not run the jankurai audit"
+        "rust bad-behavior advisory signals: 1",
+        "ci bad-behavior hard findings: 1",
+        "no explicit security lane found"
       ],
       "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "workflow-command",
       "rerun_command": "just security",
-      "fingerprint": "sha256:5668446e76a4a5ed48ffc52a6e381f0484e2a90b357777b82d7e9be86924850f",
+      "fingerprint": "sha256:f3159de35424c84d26d4ec2b5fc9e9d47629e07b5b977f46144d610ba3c07fa8",
       "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
       "tlr": "Security, secrets, agency",
       "lane": "security",
@@ -1541,118 +1344,6 @@
     {
       "severity": "high",
       "category": "security",
-      "path": ".github/workflows/jankurai.yml",
-      "problem": "workflow is missing concurrency control",
-      "agent_fix": "add workflow-level concurrency with cancel-in-progress",
-      "evidence": [
-        "detector=ci.concurrency.missing",
-        "path=.github/workflows/jankurai.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: jankurai"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:130d79c121d03f9780d3348a86c4a7eac6308bf578a32a416f722babe7df892e",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.concurrency.missing",
-      "reason": "workflow can run duplicate stale audits for the same ref"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".github/workflows/jankurai.yml",
-      "problem": "workflow job is missing timeout-minutes",
-      "agent_fix": "set an explicit timeout-minutes on each job",
-      "evidence": [
-        "detector=ci.timeout.missing",
-        "path=.github/workflows/jankurai.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=name: jankurai"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:9e961161af32933baacaf16de5b2469db25a682f6a9e5e311b8985bcef32daa6",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.timeout.missing",
-      "reason": "workflow can run without a checked time bound"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".gitlab-ci.yml",
-      "problem": "workflow is missing concurrency control",
-      "agent_fix": "add workflow-level concurrency with cancel-in-progress",
-      "evidence": [
-        "detector=ci.concurrency.missing",
-        "path=.gitlab-ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=image: rust:1.82"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:0a98e49947e8a4a64ead67a6d849b33dc25c4fb92a686606e10f3060446be6ff",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.concurrency.missing",
-      "reason": "workflow can run duplicate stale audits for the same ref"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".gitlab-ci.yml",
-      "problem": "workflow is missing explicit top-level permissions",
-      "agent_fix": "add top-level `permissions: contents: read` and job-specific write scopes only where needed",
-      "evidence": [
-        "detector=ci.permissions.missing",
-        "path=.gitlab-ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=image: rust:1.82"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:4b53135d3bca27b85cdb4cc1d82138112c098ba1077d44af98c21067e51ab9c9",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.permissions.missing",
-      "reason": "workflow permissions default is not pinned in source"
-    },
-    {
-      "severity": "high",
-      "category": "security",
       "path": ".gitlab-ci.yml",
       "problem": "workflow job is missing timeout-minutes",
       "agent_fix": "set an explicit timeout-minutes on each job",
@@ -1661,14 +1352,14 @@
         "path=.gitlab-ci.yml",
         "line=1",
         "proof_window=None",
-        "snippet=image: rust:1.82"
+        "snippet=# permissions: contents: read"
       ],
       "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
       "hardness": "hard",
       "confidence": 0.95,
       "evidence_kind": "workflow-command",
       "rerun_command": "just security",
-      "fingerprint": "sha256:d405fadff39f8989dc8fa821ae7ce1c848da72e05ed46bc16556d398816da78b",
+      "fingerprint": "sha256:96971ca14215e742d003c07f7ab655a25fd938ff580d39c1c785ed7556748496",
       "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
       "tlr": "Security, secrets, agency",
       "lane": "security",
@@ -1677,30 +1368,6 @@
       "line": 1,
       "matched_term": "ci.timeout.missing",
       "reason": "workflow can run without a checked time bound"
-    },
-    {
-      "severity": "medium",
-      "category": "context",
-      "path": "AGENTS.md",
-      "problem": "`Context economy and agent instructions` scored 63 below the standard floor of 85",
-      "agent_fix": "keep root guidance short and route durable detail through agent-readable manifests and docs",
-      "evidence": [
-        "root `AGENTS.md` present",
-        "root `AGENTS.md` stays short",
-        "machine-readable routing artifacts present",
-        "root README routes to the right docs"
-      ],
-      "check_id": "HLT-015-CONTEXT-SETUP-GAP:context",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:70842751d79d320dc8527420d179466f7c401599c5851939556189ed6596f934",
-      "rule_id": "HLT-015-CONTEXT-SETUP-GAP",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "docs_url": "docs/agent-native-standard.md",
-      "owner": "agent"
     },
     {
       "severity": "medium",
@@ -1727,17 +1394,20 @@
       "severity": "medium",
       "category": "boundary",
       "path": "agent/boundaries.toml",
-      "problem": "`Contract and boundary integrity` scored 50 below the standard floor of 85",
+      "problem": "`Contract and boundary integrity` scored 80 below the standard floor of 85",
       "agent_fix": "add generated contracts and boundary checks for public APIs, data access, and cross-runtime seams",
       "evidence": [
-        "generated contract artifacts found"
+        "contract surface found",
+        "generated contract artifacts found",
+        "boundary manifest present",
+        "all contract sources have generated zone entries"
       ],
       "check_id": "HLT-007-HANDWRITTEN-CONTRACT:boundary",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "contract-manifest",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:306ab316cc1dcae580b8b90958f02acafe2d2af460e466237e729b9f3cdde497",
+      "fingerprint": "sha256:903431346d57fc74372397dbc2f24a8cb6be92064e4afaad562725d6db5d272e",
       "rule_id": "HLT-007-HANDWRITTEN-CONTRACT",
       "tlr": "Contracts/data",
       "lane": "contract",
@@ -1745,99 +1415,10 @@
       "owner": "agent"
     },
     {
-      "severity": "high",
-      "category": "generated",
-      "path": "agent/generated-zones.toml",
-      "problem": "generated zone file `agent/repo-score.json` is missing",
-      "agent_fix": "regenerate `agent/repo-score.json` using the declared command, or remove the zone entry if the file was deleted intentionally",
-      "evidence": [
-        "generated zone integrity violation"
-      ],
-      "check_id": "HLT-002-GENERATED-MUTATION:generated",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "contract-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:da4c97d8849ada8e584127cefd2a38618b2122ac9f5d9918c4996048a2e47b21",
-      "rule_id": "HLT-002-GENERATED-MUTATION",
-      "tlr": "Contracts/data",
-      "lane": "contract",
-      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
-      "owner": "agent",
-      "line": 1
-    },
-    {
-      "severity": "high",
-      "category": "generated",
-      "path": "agent/generated-zones.toml",
-      "problem": "generated zone file `agent/repo-score.md` is missing",
-      "agent_fix": "regenerate `agent/repo-score.md` using the declared command, or remove the zone entry if the file was deleted intentionally",
-      "evidence": [
-        "generated zone integrity violation"
-      ],
-      "check_id": "HLT-002-GENERATED-MUTATION:generated",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "contract-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:73f51c07759943db494d8bd45c79b3ea786d6bce0e391f2408f30b6a9de7af8c",
-      "rule_id": "HLT-002-GENERATED-MUTATION",
-      "tlr": "Contracts/data",
-      "lane": "contract",
-      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
-      "owner": "agent",
-      "line": 1
-    },
-    {
-      "severity": "medium",
-      "category": "context",
-      "path": "agent/owner-map.json",
-      "problem": "`Ownership and navigation surface` scored 79 below the standard floor of 85",
-      "agent_fix": "tighten owner/test maps and root routing until agents can localize ownership without inference",
-      "evidence": [
-        "root `AGENTS.md` present",
-        "owner map present",
-        "test/proof routing map present",
-        "reference-profile cell `ops` is canonical"
-      ],
-      "check_id": "HLT-003-OWNERLESS-PATH:context",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:b9de9dcd00efaf19bf36c8035899c386365a83b360ce6db9a7f57936791a6747",
-      "rule_id": "HLT-003-OWNERLESS-PATH",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#ownership-boundaries",
-      "owner": "agent"
-    },
-    {
-      "severity": "high",
-      "category": "context",
-      "path": "agent/owner-map.json",
-      "problem": "path `Cargo.lock` has no owner-map route",
-      "agent_fix": "add the narrowest stable prefix for this path to `agent/owner-map.json`",
-      "evidence": [
-        "Cargo.lock"
-      ],
-      "check_id": "HLT-003-OWNERLESS-PATH:context",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:b039e38fe066b0ca37060986515b6a5787a63d246c5dada2a12dc16aec26381a",
-      "rule_id": "HLT-003-OWNERLESS-PATH",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#ownership-boundaries",
-      "owner": "agent"
-    },
-    {
       "severity": "medium",
       "category": "proof",
       "path": "agent/test-map.json",
-      "problem": "`Proof lanes and test routing` scored 52 below the standard floor of 85",
+      "problem": "`Proof lanes and test routing` scored 70 below the standard floor of 85",
       "agent_fix": "route each owned path to a deterministic proof command and make the lane executable in CI",
       "evidence": [
         "one-command setup/validation lane found",
@@ -1850,75 +1431,12 @@
       "confidence": 0.76,
       "evidence_kind": "policy-manifest",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:40bfc87b3c3f679bc2a606343e4ea8e2725a95a22a0b270e0e587cb6e45e060b",
+      "fingerprint": "sha256:ed1bf8b5025eb563a50d564ab3725de90df1d0ec221b6655b943787fa3c45ee5",
       "rule_id": "HLT-004-UNMAPPED-PROOF",
       "tlr": "Verification",
       "lane": "fast",
       "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
       "owner": "agent"
-    },
-    {
-      "severity": "high",
-      "category": "proof",
-      "path": "agent/test-map.json",
-      "problem": "path `.gitignore` has no test-map proof route",
-      "agent_fix": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
-      "evidence": [
-        ".gitignore"
-      ],
-      "check_id": "HLT-004-UNMAPPED-PROOF:proof",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:8fe7edc74ce7873d59c9b6ccb57a19bca48fe9589c015113fb5028c2cc245992",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
-      "owner": "agent"
-    },
-    {
-      "severity": "high",
-      "category": "proof",
-      "path": "agent/test-map.json",
-      "problem": "path `Cargo.lock` has no test-map proof route",
-      "agent_fix": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
-      "evidence": [
-        "Cargo.lock"
-      ],
-      "check_id": "HLT-004-UNMAPPED-PROOF:proof",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "policy-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:4c9e1bbf9edef9ba55222da89536f89053cd58299eabda936b7e40bda7168629",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
-      "owner": "agent"
-    },
-    {
-      "severity": "high",
-      "category": "test",
-      "path": "crates/",
-      "problem": "Rust surface lacks required property and/or integration tests",
-      "agent_fix": "add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`",
-      "evidence": [
-        "Rust surface detected"
-      ],
-      "check_id": "HLT-008-FALSE-GREEN-RISK:test",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "test",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:8ece7234070a20910736663e65a530625acd16dac7fa57476cfc7c9a74bd745c",
-      "rule_id": "HLT-008-FALSE-GREEN-RISK",
-      "tlr": "Verification",
-      "lane": "fast",
-      "docs_url": "docs/testing.md",
-      "owner": "tools"
     },
     {
       "severity": "high",
@@ -1966,40 +1484,20 @@
       "owner": "tools"
     },
     {
-      "severity": "medium",
-      "category": "docs",
-      "path": "docs/",
-      "problem": "agent-readable documentation is incomplete",
-      "agent_fix": "add concise docs for architecture, boundaries, tests, generated zones, and audit rules; route them from root `AGENTS.md`",
-      "evidence": [
-        "docs/architecture.md or docs/boundaries.md",
-        "docs/testing.md"
-      ],
-      "check_id": "HLT-000-SCORE-DIMENSION:docs",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "documentation",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:517269e227b26a69e8747d0d8cdb8a8d03582550b0de9e4c7c2b9287d8cee256",
-      "tlr": "Context/setup",
-      "lane": "audit",
-      "owner": "standard"
-    },
-    {
       "severity": "high",
       "category": "release",
       "path": "docs/release.md",
       "problem": "release management structure is incomplete",
       "agent_fix": "add a release control surface with version source, changelog, release process docs, CI or script evidence, integrity/provenance evidence, and rollback guidance",
       "evidence": [
-        "release structure missing: changelog, release process doc, release automation or command policy, checksum/provenance/SBOM evidence policy, rollback guidance"
+        "release structure missing: changelog"
       ],
       "check_id": "HLT-025-RELEASE-READINESS-GAP:release",
       "hardness": "hard",
       "confidence": 0.88,
       "evidence_kind": "workflow-command",
       "rerun_command": "just check",
-      "fingerprint": "sha256:83426d9eafd41105bbfba88467191df7b5e23888e224a9d46e4a4ff756050337",
+      "fingerprint": "sha256:410c4c8174e6d12f0ea22c726b80078696b970b71c5f85655d03f70ed8653a59",
       "rule_id": "HLT-025-RELEASE-READINESS-GAP",
       "tlr": "Verification",
       "lane": "release",
@@ -2032,51 +1530,29 @@
     },
     {
       "severity": "medium",
-      "category": "context",
-      "path": "ops/",
-      "problem": "reference-profile cell `ops` lacks local AGENTS.md guidance",
-      "agent_fix": "add `ops/AGENTS.md` with owns / forbidden / proof lane guidance",
+      "category": "release",
+      "path": "docs/testing.md",
+      "problem": "cost or spend-risk surface lacks budget proof",
+      "agent_fix": "add explicit budgets, quotas, stop conditions, and kill-switch evidence for paid or unbounded operations",
       "evidence": [
-        "canonical_path=ops/",
-        "detected_paths=.github, .github/workflows, ops",
-        "guidance_status=missing",
-        "owner=ops",
-        "proof_lane=security lane / workflow lint"
+        "cost surface found without budget/stop-condition policy"
       ],
-      "check_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP:context",
+      "check_id": "HLT-026-COST-BUDGET-GAP:release",
       "hardness": "soft",
       "confidence": 0.88,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:a26aa21c41a661e5636601d50d6a226eb3c4835b8bcc5915a6801e829cab40b1",
-      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "docs_url": "docs/audit-rubric.md#required-shape",
-      "owner": "ops"
+      "evidence_kind": "policy-manifest",
+      "rerun_command": "just check",
+      "fingerprint": "sha256:edd248b7afc24b644107205fa5b84a88103ac4b622009ff9f19b779de8798f59",
+      "rule_id": "HLT-026-COST-BUDGET-GAP",
+      "tlr": "Verification",
+      "lane": "release",
+      "docs_url": "docs/testing.md",
+      "owner": "standard",
+      "matched_term": "budget",
+      "reason": "unbounded paid work needs budgets and stop conditions"
     }
   ],
   "agent_fix_queue": [
-    {
-      "path": "agent/generated-zones.toml",
-      "priority": "high",
-      "rule_id": "HLT-002-GENERATED-MUTATION",
-      "tlr": "Contracts/data",
-      "lane": "contract",
-      "owner": "agent",
-      "task": "regenerate `agent/repo-score.json` using the declared command, or remove the zone entry if the file was deleted intentionally",
-      "why": "generated zone file `agent/repo-score.json` is missing"
-    },
-    {
-      "path": "agent/generated-zones.toml",
-      "priority": "high",
-      "rule_id": "HLT-002-GENERATED-MUTATION",
-      "tlr": "Contracts/data",
-      "lane": "contract",
-      "owner": "agent",
-      "task": "regenerate `agent/repo-score.md` using the declared command, or remove the zone entry if the file was deleted intentionally",
-      "why": "generated zone file `agent/repo-score.md` is missing"
-    },
     {
       "path": "agent/boundaries.toml",
       "priority": "medium",
@@ -2085,7 +1561,7 @@
       "lane": "contract",
       "owner": "agent",
       "task": "add generated contracts and boundary checks for public APIs, data access, and cross-runtime seams",
-      "why": "`Contract and boundary integrity` scored 50 below the standard floor of 85"
+      "why": "`Contract and boundary integrity` scored 80 below the standard floor of 85"
     },
     {
       "path": "db/",
@@ -2096,76 +1572,6 @@
       "owner": "tools",
       "task": "move durable truth into migrations, constraints, adapters, and application-owned transactions",
       "why": "`Data truth and workflow safety` scored 50 below the standard floor of 85"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "ops",
-      "task": "add ops/ci/lib.sh defining shared helpers and tool version pins",
-      "why": "ops/ci/lib.sh is missing"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "ops",
-      "task": "add ops/git-hooks/pre-push that runs `bash ops/ci/quality-gates.sh` and wire it via `git config core.hooksPath ops/git-hooks`",
-      "why": "ops/git-hooks/pre-push is missing"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "ops",
-      "task": "add rust-toolchain.toml pinning the channel and required components",
-      "why": "rust-toolchain.toml is missing"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "ops",
-      "task": "add scripts/ci-doctor.sh listing every tool the ops/ci scripts depend on",
-      "why": "scripts/ci-doctor.sh is missing"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-042-CI-LOCAL-PARITY",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "ops",
-      "task": "add scripts/ci-local.sh exposing each CI lane locally",
-      "why": "scripts/ci-local.sh is missing"
-    },
-    {
-      "path": "agent/test-map.json",
-      "priority": "high",
-      "rule_id": "HLT-004-UNMAPPED-PROOF",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "add the narrowest stable prefix and runnable proof command to `agent/test-map.json`",
-      "why": "path `.gitignore` has no test-map proof route"
-    },
-    {
-      "path": "crates/",
-      "priority": "high",
-      "rule_id": "HLT-008-FALSE-GREEN-RISK",
-      "tlr": "Verification",
-      "lane": "fast",
-      "owner": "tools",
-      "task": "add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`",
-      "why": "Rust surface lacks required property and/or integration tests"
     },
     {
       "path": "docs/release.md",
@@ -2195,7 +1601,17 @@
       "lane": "fast",
       "owner": "agent",
       "task": "route each owned path to a deterministic proof command and make the lane executable in CI",
-      "why": "`Proof lanes and test routing` scored 52 below the standard floor of 85"
+      "why": "`Proof lanes and test routing` scored 70 below the standard floor of 85"
+    },
+    {
+      "path": "docs/testing.md",
+      "priority": "medium",
+      "rule_id": "HLT-026-COST-BUDGET-GAP",
+      "tlr": "Verification",
+      "lane": "release",
+      "owner": "standard",
+      "task": "add explicit budgets, quotas, stop conditions, and kill-switch evidence for paid or unbounded operations",
+      "why": "cost or spend-risk surface lacks budget proof"
     },
     {
       "path": "crates/domain",
@@ -2227,55 +1643,6 @@
       "why": "CI does not run the jankurai audit lane"
     },
     {
-      "path": "agent/owner-map.json",
-      "priority": "high",
-      "rule_id": "HLT-003-OWNERLESS-PATH",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "add the narrowest stable prefix for this path to `agent/owner-map.json`",
-      "why": "path `Cargo.lock` has no owner-map route"
-    },
-    {
-      "path": "AGENTS.md",
-      "priority": "medium",
-      "rule_id": "HLT-015-CONTEXT-SETUP-GAP",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "keep root guidance short and route durable detail through agent-readable manifests and docs",
-      "why": "`Context economy and agent instructions` scored 63 below the standard floor of 85"
-    },
-    {
-      "path": "agent/owner-map.json",
-      "priority": "medium",
-      "rule_id": "HLT-003-OWNERLESS-PATH",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "owner": "agent",
-      "task": "tighten owner/test maps and root routing until agents can localize ownership without inference",
-      "why": "`Ownership and navigation surface` scored 79 below the standard floor of 85"
-    },
-    {
-      "path": "docs/",
-      "priority": "medium",
-      "tlr": "Context/setup",
-      "lane": "audit",
-      "owner": "standard",
-      "task": "add concise docs for architecture, boundaries, tests, generated zones, and audit rules; route them from root `AGENTS.md`",
-      "why": "agent-readable documentation is incomplete"
-    },
-    {
-      "path": "ops/",
-      "priority": "medium",
-      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
-      "tlr": "Context/setup",
-      "lane": "fast",
-      "owner": "ops",
-      "task": "add `ops/AGENTS.md` with owns / forbidden / proof lane guidance",
-      "why": "reference-profile cell `ops` lacks local AGENTS.md guidance"
-    },
-    {
       "path": ".github/workflows",
       "priority": "high",
       "rule_id": "HLT-009-GENERATED-SECURITY",
@@ -2294,66 +1661,6 @@
       "owner": "ops",
       "task": "add secret scanning, dependency review, and SBOM or provenance checks to CI",
       "why": "no secret or dependency scanning was found in CI"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "add workflow-level concurrency with cancel-in-progress",
-      "why": "workflow is missing concurrency control"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "set an explicit timeout-minutes on each job",
-      "why": "workflow job is missing timeout-minutes"
-    },
-    {
-      "path": ".github/workflows/jankurai.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "add workflow-level concurrency with cancel-in-progress",
-      "why": "workflow is missing concurrency control"
-    },
-    {
-      "path": ".github/workflows/jankurai.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "set an explicit timeout-minutes on each job",
-      "why": "workflow job is missing timeout-minutes"
-    },
-    {
-      "path": ".gitlab-ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "add workflow-level concurrency with cancel-in-progress",
-      "why": "workflow is missing concurrency control"
-    },
-    {
-      "path": ".gitlab-ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "add top-level `permissions: contents: read` and job-specific write scopes only where needed",
-      "why": "workflow is missing explicit top-level permissions"
     },
     {
       "path": ".gitlab-ci.yml",
