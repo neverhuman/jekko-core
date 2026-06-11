@@ -7,15 +7,15 @@
 - Target stack ID: `rust-ts-vite-react-postgres-bounded-python`
 - Target stack: `Rust core + TypeScript/React/Vite + PostgreSQL + generated contracts + exception-only Python AI/data service`
 - Repo: `.`
-- Run ID: `1781139155`
-- Started at: `1781139155`
-- Elapsed: `455` ms
+- Run ID: `1781139233`
+- Started at: `1781139233`
+- Elapsed: `240` ms
 - Scope: `full`
-- Raw score: `63`
-- Final score: `60`
+- Raw score: `75`
+- Final score: `75`
 - Decision: `advisory`
 - Minimum score: `85`
-- Caps applied: `no-security-lane-on-high-risk-repo, no-secret-or-dependency-scanning-in-ci, no-jankurai-audit-lane-in-ci, release-readiness-gap, no-agent-friendly-exception-pattern, ci-bad-behavior`
+- Caps applied: `release-readiness-gap, missing-rust-property-or-integration-tests, no-agent-friendly-exception-pattern`
 
 ## Hard Rule Caps
 
@@ -24,11 +24,11 @@
 | `no-root-agent-instructions` | 75 | no |
 | `no-one-command-setup-or-validation` | 70 | no |
 | `no-deterministic-fast-lane` | 65 | no |
-| `no-security-lane-on-high-risk-repo` | 60 | yes |
+| `no-security-lane-on-high-risk-repo` | 60 | no |
 | `generated-contracts-or-public-api-drift-untested` | 80 | no |
 | `python-direct-product-truth-or-db-ownership` | 72 | no |
-| `no-secret-or-dependency-scanning-in-ci` | 78 | yes |
-| `no-jankurai-audit-lane-in-ci` | 82 | yes |
+| `no-secret-or-dependency-scanning-in-ci` | 78 | no |
+| `no-jankurai-audit-lane-in-ci` | 82 | no |
 | `jankurai-required-tool-ci-evidence-gap` | 88 | no |
 | `non-optimal-product-language-found` | 74 | no |
 | `too-much-python-in-product-surface` | 72 | no |
@@ -50,7 +50,7 @@
 | `input-boundary-gap` | 78 | no |
 | `agent-tool-supply-chain-gap` | 78 | no |
 | `release-readiness-gap` | 80 | yes |
-| `missing-rust-property-or-integration-tests` | 82 | no |
+| `missing-rust-property-or-integration-tests` | 82 | yes |
 | `no-agent-friendly-exception-pattern` | 76 | yes |
 | `missing-agent-readable-docs` | 80 | no |
 | `streaming-runtime-drift` | 78 | no |
@@ -59,7 +59,7 @@
 | `typescript-bad-behavior` | 72 | no |
 | `docker-bad-behavior` | 72 | no |
 | `python-bad-behavior` | 72 | no |
-| `ci-bad-behavior` | 70 | yes |
+| `ci-bad-behavior` | 70 | no |
 | `git-bad-behavior` | 70 | no |
 | `gittools-bad-behavior` | 70 | no |
 | `release-bad-behavior` | 70 | no |
@@ -70,7 +70,7 @@
 
 ## Copy-Code Redundancy
 
-- Status: `pass` hard=`0` warning=`0` files=`1`
+- Status: `pass` hard=`0` warning=`0` files=`2`
 - Policy: min-lines=`10` min-tokens=`100` max-findings=`50` include-tests=`false` strict=`false`
 - Duplicate volume: lines=`0` tokens=`0` bytes=`0`
 
@@ -84,26 +84,26 @@
 | Dimension | Weight | Score | Weighted | Evidence |
 | --- | ---: | ---: | ---: | --- |
 | Ownership and navigation surface | 13 | 100 | 13.00 | root `AGENTS.md` present; owner map present |
-| Contract and boundary integrity | 13 | 80 | 10.40 | contract surface found; generated contract artifacts found |
-| Proof lanes and test routing | 12 | 70 | 8.40 | one-command setup/validation lane found; deterministic fast lane found |
-| Security and supply-chain posture | 12 | 26 | 3.12 | lockfile present; rust bad-behavior advisory signals: 1 |
-| Code shape and semantic surface | 12 | 75 | 9.00 | largest authored code file: src/lib.rs (54 LOC); authored code stays below hard LOC limits with no shape markers |
+| Contract and boundary integrity | 13 | 90 | 11.70 | contract surface found; generated contract artifacts found |
+| Proof lanes and test routing | 12 | 78 | 9.36 | one-command setup/validation lane found; deterministic fast lane found |
+| Security and supply-chain posture | 12 | 80 | 9.60 | lockfile present; secret or dependency scan tooling found |
+| Code shape and semantic surface | 12 | 90 | 10.80 | largest authored code file: src/lib.rs (54 LOC); authored code stays below hard LOC limits with no shape markers |
 | Data truth and workflow safety | 8 | 50 | 4.00 |  |
 | Observability and repair evidence | 8 | 33 | 2.64 | ops/observability directory present |
 | Context economy and agent instructions | 7 | 93 | 6.51 | root `AGENTS.md` present; root `AGENTS.md` stays short |
 | Jankurai tool adoption and CI replacement | 7 | 10 | 0.70 | control-plane files present; applicable=15 |
 | Python containment and polyglot hygiene | 4 | 100 | 4.00 | no Python files in scope |
-| Build speed signals | 4 | 30 | 1.20 | locked dependency graph present |
+| Build speed signals | 4 | 60 | 2.40 | build acceleration markers found; targeted test/build commands found |
 
 ## Reference Profile Structure
 
-- Applicable cells: `1` canonical=`1` noncanonical=`0` guidance missing=`0`
+- Applicable cells: `2` canonical=`2` noncanonical=`0` guidance missing=`1`
 
 | Cell | Status | Canonical | Detected | Aliases | Guidance | Owner | Proof lane | Agent fix |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `web` | `not_applicable` | `apps/web/` | `-` | `frontend/, ui/, packages/web/, packages/ui/` | `not_required` | `apps/web` | `rendered UX / Playwright` | `no action` |
 | `api` | `not_applicable` | `apps/api/` | `-` | `api/, server/, backend/` | `not_required` | `apps/api` | `edge handler / contract tests` | `no action` |
-| `domain` | `not_applicable` | `crates/domain/` | `-` | `domain/, core/` | `not_required` | `crates/domain` | `unit / property tests` | `no action` |
+| `domain` | `canonical` | `crates/domain/` | `crates/domain` | `domain/, core/` | `missing` | `crates/domain` | `unit / property tests` | `add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance` |
 | `application` | `not_applicable` | `crates/application/` | `-` | `application/, usecases/, use-cases/` | `not_required` | `crates/application` | `use-case / authz tests` | `no action` |
 | `adapters` | `not_applicable` | `crates/adapters/` | `-` | `adapters/, infra/, integrations/` | `not_required` | `crates/adapters` | `adapter integration tests` | `no action` |
 | `workers` | `not_applicable` | `crates/workers/` | `-` | `workers/, jobs/, scheduler/, queue/` | `not_required` | `crates/workers` | `workflow / replay tests` | `no action` |
@@ -157,96 +157,47 @@ No audited runtime boundary reclassifications declared.
 
 ## Findings
 
-1. `medium` `shape` `.`
-   Rule: `HLT-001-DEAD-MARKER`
-   Check: `HLT-001-DEAD-MARKER:shape` `soft` confidence `0.76`
-   Route: TLR `Entropy`, lane `fast`, owner `tools`
-   Docs: `docs/audit-rubric.md#future-hostile-language-rule`
-   Reason: `Code shape and semantic surface` scored 75 below the standard floor of 85
-   Fix: split large or ambiguous authored code into smaller semantic modules with focused tests
-   Rerun: `just fast`
-   Fingerprint: `sha256:4ad64197f47beda9065f071b82ff38ff4a8196a0324cd0f2c7e66a97706105f2`
-   Evidence: largest authored code file: src/lib.rs (54 LOC), authored code stays below hard LOC limits with no shape markers, rust bad-behavior advisory signals: 1, ci bad-behavior hard findings: 1
-2. `high` `audit` `.github/workflows`
-   Check: `HLT-000-SCORE-DIMENSION:audit` `hard` confidence `0.88`
-   Route: TLR `Context/setup`, lane `audit`, owner `ops`
-   Reason: CI does not run the jankurai audit lane
-   Fix: add a CI job that runs `jankurai . --json agent/repo-score.json --md agent/repo-score.md` and uploads both artifacts
-   Rerun: `just score`
-   Fingerprint: `sha256:dcdd57510181477041c184ca8e3087ad93965fd92fe3357b1be5d73986e805ae`
-   Evidence: audit output must stay JSON plus Markdown for agent repair routing
-3. `high` `security` `.github/workflows`
-   Rule: `HLT-009-GENERATED-SECURITY`
-   Check: `HLT-009-GENERATED-SECURITY:security` `hard` confidence `0.95`
-   Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
-   Docs: `docs/audit-rubric.md#top-level-risk-mapping`
-   Reason: high-risk repo has no explicit security lane
-   Fix: add a dedicated security lane with secret scanning, dependency review, and workflow linting
-   Rerun: `just security`
-   Fingerprint: `sha256:c249be982d975721833fe396cdfff422f53a2d61819df881968fba63fdd6b9bf`
-   Evidence: no security lane markers found
-4. `high` `security` `.github/workflows`
-   Rule: `HLT-016-SUPPLY-CHAIN-DRIFT`
-   Check: `HLT-016-SUPPLY-CHAIN-DRIFT:security` `hard` confidence `0.95`
-   Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
-   Docs: `docs/audit-rubric.md#top-level-risk-mapping`
-   Reason: no secret or dependency scanning was found in CI
-   Fix: add secret scanning, dependency review, and SBOM or provenance checks to CI
-   Rerun: `just security`
-   Fingerprint: `sha256:2e22551cbdbd8da1f6fedd2d509dba064990dc4b1505df71609f431d11901099`
-   Evidence: no CI scan markers found
-5. `medium` `security` `.github/workflows/jankurai.yml`
+1. `medium` `security` `.github/workflows/jankurai.yml`
    Rule: `HLT-016-SUPPLY-CHAIN-DRIFT`
    Check: `HLT-016-SUPPLY-CHAIN-DRIFT:security` `soft` confidence `0.76`
    Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
    Docs: `docs/audit-rubric.md#top-level-risk-mapping`
-   Reason: `Security and supply-chain posture` scored 26 below the standard floor of 85
+   Reason: `Security and supply-chain posture` scored 80 below the standard floor of 85
    Fix: wire secret, dependency, provenance, and workflow scans into an operational CI lane
    Rerun: `just security`
-   Fingerprint: `sha256:f3159de35424c84d26d4ec2b5fc9e9d47629e07b5b977f46144d610ba3c07fa8`
-   Evidence: lockfile present, rust bad-behavior advisory signals: 1, ci bad-behavior hard findings: 1, no explicit security lane found
-6. `high` `security` `.gitlab-ci.yml:1`
-   Rule: `HLT-034-CI-BAD-BEHAVIOR`
-   Check: `HLT-034-CI-BAD-BEHAVIOR:security` `hard` confidence `0.95`
-   Route: TLR `Security, secrets, agency`, lane `security`, owner `ops`
-   Docs: `docs/testing.md`
-   Matched term: `ci.timeout.missing`
-   Reason: workflow can run without a checked time bound
-   Fix: set an explicit timeout-minutes on each job
-   Rerun: `just security`
-   Fingerprint: `sha256:96971ca14215e742d003c07f7ab655a25fd938ff580d39c1c785ed7556748496`
-   Evidence: detector=ci.timeout.missing, path=.gitlab-ci.yml, line=1, proof_window=None, snippet=# permissions: contents: read
-7. `medium` `proof` `Justfile`
+   Fingerprint: `sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd`
+   Evidence: lockfile present, secret or dependency scan tooling found, provenance/SBOM tooling found, workflow linting tooling found
+2. `medium` `proof` `Justfile`
    Rule: `HLT-018-PERF-CONCURRENCY-DRIFT`
    Check: `HLT-018-PERF-CONCURRENCY-DRIFT:proof` `soft` confidence `0.76`
    Route: TLR `Verification`, lane `fast`, owner `workspace`
    Docs: `docs/testing.md`
-   Reason: `Build speed signals` scored 30 below the standard floor of 85
+   Reason: `Build speed signals` scored 60 below the standard floor of 85
    Fix: add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Rerun: `just fast`
-   Fingerprint: `sha256:5a2a647775dcb2bfabb2b25a7bc50806600cb3d9e0da806eb6ff5379b36f84c5`
-   Evidence: locked dependency graph present
-8. `medium` `boundary` `agent/boundaries.toml`
-   Rule: `HLT-007-HANDWRITTEN-CONTRACT`
-   Check: `HLT-007-HANDWRITTEN-CONTRACT:boundary` `soft` confidence `0.76`
-   Route: TLR `Contracts/data`, lane `contract`, owner `agent`
-   Docs: `docs/audit-rubric.md#known-vibe-coding-insults`
-   Reason: `Contract and boundary integrity` scored 80 below the standard floor of 85
-   Fix: add generated contracts and boundary checks for public APIs, data access, and cross-runtime seams
-   Rerun: `just fast`
-   Fingerprint: `sha256:903431346d57fc74372397dbc2f24a8cb6be92064e4afaad562725d6db5d272e`
-   Evidence: contract surface found, generated contract artifacts found, boundary manifest present, all contract sources have generated zone entries
-9. `medium` `proof` `agent/test-map.json`
+   Fingerprint: `sha256:49dd87b3bb47929ee7676db7afb108c2861b56edf9a1ebe40d26535a1b8717f8`
+   Evidence: build acceleration markers found, targeted test/build commands found, locked dependency graph present
+3. `medium` `proof` `agent/test-map.json`
    Rule: `HLT-004-UNMAPPED-PROOF`
    Check: `HLT-004-UNMAPPED-PROOF:proof` `soft` confidence `0.76`
    Route: TLR `Verification`, lane `fast`, owner `agent`
    Docs: `agent/JANKURAI_STANDARD.md#proof-lanes`
-   Reason: `Proof lanes and test routing` scored 70 below the standard floor of 85
+   Reason: `Proof lanes and test routing` scored 78 below the standard floor of 85
    Fix: route each owned path to a deterministic proof command and make the lane executable in CI
    Rerun: `just fast`
-   Fingerprint: `sha256:ed1bf8b5025eb563a50d564ab3725de90df1d0ec221b6655b943787fa3c45ee5`
+   Fingerprint: `sha256:0155ecfa6c63da8a2b499f758c5ca5684c8958d0e5867d6c970116653348c086`
    Evidence: one-command setup/validation lane found, deterministic fast lane found, GitHub workflow files present, test/proof routing map present
-10. `high` `exceptions` `crates/domain`
+4. `high` `test` `crates/`
+   Rule: `HLT-008-FALSE-GREEN-RISK`
+   Check: `HLT-008-FALSE-GREEN-RISK:test` `hard` confidence `0.88`
+   Route: TLR `Verification`, lane `fast`, owner `tools`
+   Docs: `docs/testing.md`
+   Reason: Rust surface lacks required property and/or integration tests
+   Fix: add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`
+   Rerun: `just fast`
+   Fingerprint: `sha256:8ece7234070a20910736663e65a530625acd16dac7fa57476cfc7c9a74bd745c`
+   Evidence: Rust surface detected
+5. `high` `exceptions` `crates/domain`
    Rule: `HLT-017-OPAQUE-OBSERVABILITY`
    Check: `HLT-017-OPAQUE-OBSERVABILITY:exceptions` `hard` confidence `0.88`
    Route: TLR `Repair`, lane `observability`, owner `tools`
@@ -256,7 +207,17 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just score`
    Fingerprint: `sha256:538667a01e35d8e91eae100627364816dd225911862fa2fa1578642af63d4af8`
    Evidence: route repair work to the next agent, opaque failures slow local debugging and reruns, add a typed repair hint; name the common fixes; point at the local docs URL, docs/testing.md
-11. `medium` `data` `db/`
+6. `medium` `context` `crates/domain/`
+   Rule: `HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP`
+   Check: `HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP:context` `soft` confidence `0.88`
+   Route: TLR `Context/setup`, lane `fast`, owner `workspace`
+   Docs: `docs/audit-rubric.md#required-shape`
+   Reason: reference-profile cell `domain` lacks local AGENTS.md guidance
+   Fix: add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance
+   Rerun: `just fast`
+   Fingerprint: `sha256:ebaac61ee5fba5342b63308e8c7af81e30c2c534eccade909047b0ba965f3d93`
+   Evidence: canonical_path=crates/domain/, detected_paths=crates/domain, guidance_status=missing, owner=crates/domain, proof_lane=unit / property tests
+7. `medium` `data` `db/`
    Rule: `HLT-006-DIRECT-DB-WRONG-LAYER`
    Check: `HLT-006-DIRECT-DB-WRONG-LAYER:data` `soft` confidence `0.76`
    Route: TLR `Contracts/data`, lane `db`, owner `tools`
@@ -266,18 +227,7 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just fast`
    Fingerprint: `sha256:6dc277f838aa42b508c136f6ba666d602ecefe226bc4c238b24388640ee21f82`
    Evidence: Data truth and workflow safety scored 50
-12. `high` `release` `docs/release.md`
-   Rule: `HLT-025-RELEASE-READINESS-GAP`
-   Check: `HLT-025-RELEASE-READINESS-GAP:release` `hard` confidence `0.88`
-   Route: TLR `Verification`, lane `release`, owner `standard`
-   Docs: `docs/testing.md`
-   Matched term: `release structure`
-   Reason: launch gates need artifact-backed release evidence
-   Fix: add a release control surface with version source, changelog, release process docs, CI or script evidence, integrity/provenance evidence, and rollback guidance
-   Rerun: `just check`
-   Fingerprint: `sha256:410c4c8174e6d12f0ea22c726b80078696b970b71c5f85655d03f70ed8653a59`
-   Evidence: release structure missing: changelog
-13. `medium` `observability` `docs/testing.md`
+8. `medium` `observability` `docs/testing.md`
    Rule: `HLT-017-OPAQUE-OBSERVABILITY`
    Check: `HLT-017-OPAQUE-OBSERVABILITY:observability` `soft` confidence `0.76`
    Route: TLR `Repair`, lane `observability`, owner `standard`
@@ -287,7 +237,7 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just score`
    Fingerprint: `sha256:f7da901ed8fb6157ff80c7a54e3921d2f37c8b476aa82136b669e55c2b446c7c`
    Evidence: ops/observability directory present, no agent-friendly exception pattern found
-14. `medium` `release` `docs/testing.md`
+9. `medium` `release` `docs/testing.md`
    Rule: `HLT-026-COST-BUDGET-GAP`
    Check: `HLT-026-COST-BUDGET-GAP:release` `soft` confidence `0.88`
    Route: TLR `Verification`, lane `release`, owner `standard`
@@ -298,6 +248,17 @@ No audited runtime boundary reclassifications declared.
    Rerun: `just check`
    Fingerprint: `sha256:edd248b7afc24b644107205fa5b84a88103ac4b622009ff9f19b779de8798f59`
    Evidence: cost surface found without budget/stop-condition policy
+10. `high` `release` `docs/testing.md`
+   Rule: `HLT-025-RELEASE-READINESS-GAP`
+   Check: `HLT-025-RELEASE-READINESS-GAP:release` `hard` confidence `0.88`
+   Route: TLR `Verification`, lane `release`, owner `standard`
+   Docs: `docs/testing.md`
+   Matched term: `release readiness`
+   Reason: launch gates need artifact-backed release evidence
+   Fix: add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls
+   Rerun: `just check`
+   Fingerprint: `sha256:0f21fe749a193e4585d996dc6d063b41115e23a172c09ba76bba9b549301861b`
+   Evidence: release language found without full launch-gate evidence
 
 ## Policy
 
@@ -307,11 +268,11 @@ No audited runtime boundary reclassifications declared.
 
 ## Agent Fix Queue
 
-1. `medium` `HLT-007-HANDWRITTEN-CONTRACT` `agent/boundaries.toml` - add generated contracts and boundary checks for public APIs, data access, and cross-runtime seams
-   Route: `Contracts/data`/`contract`
-2. `medium` `HLT-006-DIRECT-DB-WRONG-LAYER` `db/` - move durable truth into migrations, constraints, adapters, and application-owned transactions
+1. `medium` `HLT-006-DIRECT-DB-WRONG-LAYER` `db/` - move durable truth into migrations, constraints, adapters, and application-owned transactions
    Route: `Contracts/data`/`db`
-3. `high` `HLT-025-RELEASE-READINESS-GAP` `docs/release.md` - add a release control surface with version source, changelog, release process docs, CI or script evidence, integrity/provenance evidence, and rollback guidance
+2. `high` `HLT-008-FALSE-GREEN-RISK` `crates/` - add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`
+   Route: `Verification`/`fast`
+3. `high` `HLT-025-RELEASE-READINESS-GAP` `docs/testing.md` - add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls
    Route: `Verification`/`release`
 4. `medium` `HLT-018-PERF-CONCURRENCY-DRIFT` `Justfile` - add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration
    Route: `Verification`/`fast`
@@ -323,15 +284,7 @@ No audited runtime boundary reclassifications declared.
    Route: `Repair`/`observability`
 8. `medium` `HLT-017-OPAQUE-OBSERVABILITY` `docs/testing.md` - add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof
    Route: `Repair`/`observability`
-9. `high` `.github/workflows` - add a CI job that runs `jankurai . --json agent/repo-score.json --md agent/repo-score.md` and uploads both artifacts
-   Route: `Context/setup`/`audit`
-10. `high` `HLT-009-GENERATED-SECURITY` `.github/workflows` - add a dedicated security lane with secret scanning, dependency review, and workflow linting
-   Route: `Security, secrets, agency`/`security`
-11. `high` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows` - add secret scanning, dependency review, and SBOM or provenance checks to CI
-   Route: `Security, secrets, agency`/`security`
-12. `high` `HLT-034-CI-BAD-BEHAVIOR` `.gitlab-ci.yml` - set an explicit timeout-minutes on each job
-   Route: `Security, secrets, agency`/`security`
-13. `medium` `HLT-001-DEAD-MARKER` `.` - split large or ambiguous authored code into smaller semantic modules with focused tests
-   Route: `Entropy`/`fast`
-14. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
+9. `medium` `HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP` `crates/domain/` - add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance
+   Route: `Context/setup`/`fast`
+10. `medium` `HLT-016-SUPPLY-CHAIN-DRIFT` `.github/workflows/jankurai.yml` - wire secret, dependency, provenance, and workflow scans into an operational CI lane
    Route: `Security, secrets, agency`/`security`

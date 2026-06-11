@@ -1,16 +1,16 @@
 {
-  "report_fingerprint": "sha256:9c19d4ce11b42ea04940735e2a0c46a6c90569a7a4ebc0fe6f7d6aeb65a4f5ec",
-  "input_fingerprint": "sha256:6feb42e777ebad379538a0237cd0b3b1089a946993a43c9dc242bdbcf0b05129",
+  "report_fingerprint": "sha256:9294e5663eb64988793a2094b133ca8c6f375d1d0adece0d11d46cf3cab0b2c2",
+  "input_fingerprint": "sha256:64a6d2adcec6cfae18e51679770f69c0140a68122925fc937fbf67f2c763d70f",
   "policy_fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
   "manifest_fingerprints": {
-    "owner_map": "sha256:fad03ab5a9e68fdcb80a9495c397747005505ae5b916813d4103f9c394070ede",
-    "test_map": "sha256:12f42d1d0e31397c6c2da5d243b0d3cdd10a2e1ac20dabf7f98c30aa511f7535",
+    "owner_map": "sha256:32710c649cf693854cf0489ca052e69f3145b2702166573ceb58fa8fba4d00cd",
+    "test_map": "sha256:30411edc54623aa5fed464e7d68b825890bfd67376652c872f019e564ae26254",
     "generated_zones": "sha256:54f137716336aaf57c21eb007dcec0224389f68ca497bcdb2d40098c3092790b",
-    "boundaries": "sha256:0cf3058825e1f5c5d11fde66f570a6fa78b57b3f6889589af29696cb27eb8e05",
+    "boundaries": "sha256:d7f6357507cb0691aa160b46cf89eeef35f5e855905df17721f48d44c76643fb",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": false,
-  "generated_at": "1781139155",
+  "generated_at": "1781139233",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -23,31 +23,28 @@
   "observed_conformance_level": "HL2",
   "conformance_decision": "block",
   "conformance_blockers": [
-    "HLT-000-SCORE-DIMENSION:audit on .github/workflows",
-    "HLT-009-GENERATED-SECURITY on .github/workflows",
-    "HLT-016-SUPPLY-CHAIN-DRIFT on .github/workflows",
-    "HLT-034-CI-BAD-BEHAVIOR on .gitlab-ci.yml",
+    "HLT-008-FALSE-GREEN-RISK on crates/",
     "HLT-017-OPAQUE-OBSERVABILITY on crates/domain",
-    "HLT-025-RELEASE-READINESS-GAP on docs/release.md"
+    "HLT-025-RELEASE-READINESS-GAP on docs/testing.md"
   ],
   "repo": ".",
-  "run_id": "1781139155",
-  "started_at": "1781139155",
-  "elapsed_ms": 455,
+  "run_id": "1781139233",
+  "started_at": "1781139233",
+  "elapsed_ms": 240,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 60,
-  "raw_score": 63,
+  "score": 75,
+  "raw_score": 75,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
-    "hard_findings": 6,
-    "soft_findings": 8,
+    "hard_findings": 3,
+    "soft_findings": 7,
     "ratchet": {
-      "baseline_score": 60,
+      "baseline_score": 75,
       "allowed_drop": 0,
       "passed": false,
       "score_delta": 0,
@@ -60,7 +57,7 @@
     }
   },
   "git": {
-    "head": "16a52e9",
+    "head": "05bc361",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -85,12 +82,9 @@
     "target_stack": "rust-ts-vite-react-postgres-bounded-python"
   },
   "caps_applied": [
-    "no-security-lane-on-high-risk-repo",
-    "no-secret-or-dependency-scanning-in-ci",
-    "no-jankurai-audit-lane-in-ci",
     "release-readiness-gap",
-    "no-agent-friendly-exception-pattern",
-    "ci-bad-behavior"
+    "missing-rust-property-or-integration-tests",
+    "no-agent-friendly-exception-pattern"
   ],
   "hard_rules": [
     {
@@ -289,22 +283,26 @@
         "owner map present",
         "test/proof routing map present",
         "local `AGENTS.md` file(s)",
+        "reference-profile cell `domain` is canonical",
         "reference-profile cell `ops` is canonical",
         "reference-profile cell `ops` has local AGENTS.md guidance",
         "root `README.md` routes to workspace layout",
         "owner map covers audited paths",
         "test map covers audited paths"
       ],
-      "notes": []
+      "notes": [
+        "reference-profile cell `domain` lacks local AGENTS.md guidance"
+      ]
     },
     {
       "name": "Contract and boundary integrity",
       "weight": 13,
-      "score": 80,
-      "weighted_points": 10.4,
+      "score": 90,
+      "weighted_points": 11.7,
       "evidence": [
         "contract surface found",
         "generated contract artifacts found",
+        "polyglot boundary layout present",
         "boundary manifest present",
         "all contract sources have generated zone entries"
       ],
@@ -313,47 +311,48 @@
     {
       "name": "Proof lanes and test routing",
       "weight": 12,
-      "score": 70,
-      "weighted_points": 8.4,
+      "score": 78,
+      "weighted_points": 9.36,
       "evidence": [
         "one-command setup/validation lane found",
         "deterministic fast lane found",
         "GitHub workflow files present",
         "test/proof routing map present",
+        "jankurai audit lane found in CI",
         "web e2e lane present or no web surface",
-        "rendered UX QA lane present or no web surface",
-        "Rust property/integration tests present or no Rust surface"
+        "rendered UX QA lane present or no web surface"
       ],
       "notes": [
-        "no jankurai audit lane in CI",
-        "no obvious test automation commands"
+        "Rust surface lacks property or integration tests"
       ]
     },
     {
       "name": "Security and supply-chain posture",
       "weight": 12,
-      "score": 26,
-      "weighted_points": 3.12,
+      "score": 80,
+      "weighted_points": 9.6,
       "evidence": [
         "lockfile present",
+        "secret or dependency scan tooling found",
+        "provenance/SBOM tooling found",
+        "workflow linting tooling found",
+        "security lane present",
+        "agent-readiness audit gate found in CI",
         "rust bad-behavior advisory signals: 1",
-        "ci bad-behavior hard findings: 1"
+        "secret scanning command is operational"
       ],
-      "notes": [
-        "no explicit security lane found",
-        "CI does not run the jankurai audit"
-      ]
+      "notes": []
     },
     {
       "name": "Code shape and semantic surface",
       "weight": 12,
-      "score": 75,
-      "weighted_points": 9.0,
+      "score": 90,
+      "weighted_points": 10.8,
       "evidence": [
         "largest authored code file: src/lib.rs (54 LOC)",
         "authored code stays below hard LOC limits with no shape markers",
         "rust bad-behavior advisory signals: 1",
-        "ci bad-behavior hard findings: 1"
+        "no hard bad-behavior findings across detector-backed language families"
       ],
       "notes": []
     },
@@ -426,9 +425,11 @@
     {
       "name": "Build speed signals",
       "weight": 4,
-      "score": 30,
-      "weighted_points": 1.2,
+      "score": 60,
+      "weighted_points": 2.4,
       "evidence": [
+        "build acceleration markers found",
+        "targeted test/build commands found",
         "locked dependency graph present"
       ],
       "notes": []
@@ -973,7 +974,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T00:52:35.331742374+00:00",
+    "generated_at": "2026-06-11T00:53:52.904694774+00:00",
     "repo": ".",
     "auditor_version": "1.5.1",
     "status": "pass",
@@ -1011,9 +1012,9 @@
       ]
     },
     "summary": {
-      "files_scanned": 36,
-      "files_considered": 1,
-      "active_files": 1,
+      "files_scanned": 38,
+      "files_considered": 2,
+      "active_files": 2,
       "exact_file_classes": 0,
       "hard_classes": 0,
       "warning_classes": 0,
@@ -1034,10 +1035,10 @@
     ]
   },
   "profile_structure": {
-    "applicable_count": 1,
-    "canonical_count": 1,
+    "applicable_count": 2,
+    "canonical_count": 2,
     "noncanonical_count": 0,
-    "guidance_missing_count": 0,
+    "guidance_missing_count": 1,
     "cells": [
       {
         "id": "web",
@@ -1074,18 +1075,20 @@
       },
       {
         "id": "domain",
-        "applicable": false,
-        "status": "not_applicable",
+        "applicable": true,
+        "status": "canonical",
         "canonical_path": "crates/domain/",
-        "detected_paths": [],
+        "detected_paths": [
+          "crates/domain"
+        ],
         "aliases": [
           "domain/",
           "core/"
         ],
-        "guidance_status": "not_required",
+        "guidance_status": "missing",
         "owner": "crates/domain",
         "proof_lane": "unit / property tests",
-        "agent_fix": "no action"
+        "agent_fix": "add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance"
       },
       {
         "id": "application",
@@ -1212,9 +1215,18 @@
       }
     ],
     "evidence": {
-      "applicable_count": 1,
-      "canonical_count": 1,
+      "applicable_count": 2,
+      "canonical_count": 2,
       "detected_cells": [
+        {
+          "canonical_path": "crates/domain/",
+          "detected_paths": [
+            "crates/domain"
+          ],
+          "guidance_status": "missing",
+          "id": "domain",
+          "status": "canonical"
+        },
         {
           "canonical_path": "ops/",
           "detected_paths": [
@@ -1227,155 +1239,44 @@
           "status": "canonical"
         }
       ],
-      "guidance_missing_count": 0,
+      "guidance_missing_count": 1,
       "noncanonical_count": 0
     }
   },
   "findings": [
     {
       "severity": "medium",
-      "category": "shape",
-      "path": ".",
-      "problem": "`Code shape and semantic surface` scored 75 below the standard floor of 85",
-      "agent_fix": "split large or ambiguous authored code into smaller semantic modules with focused tests",
-      "evidence": [
-        "largest authored code file: src/lib.rs (54 LOC)",
-        "authored code stays below hard LOC limits with no shape markers",
-        "rust bad-behavior advisory signals: 1",
-        "ci bad-behavior hard findings: 1"
-      ],
-      "check_id": "HLT-001-DEAD-MARKER:shape",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "repository-scan",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:4ad64197f47beda9065f071b82ff38ff4a8196a0324cd0f2c7e66a97706105f2",
-      "rule_id": "HLT-001-DEAD-MARKER",
-      "tlr": "Entropy",
-      "lane": "fast",
-      "docs_url": "docs/audit-rubric.md#future-hostile-language-rule",
-      "owner": "tools"
-    },
-    {
-      "severity": "high",
-      "category": "audit",
-      "path": ".github/workflows",
-      "problem": "CI does not run the jankurai audit lane",
-      "agent_fix": "add a CI job that runs `jankurai . --json agent/repo-score.json --md agent/repo-score.md` and uploads both artifacts",
-      "evidence": [
-        "audit output must stay JSON plus Markdown for agent repair routing"
-      ],
-      "check_id": "HLT-000-SCORE-DIMENSION:audit",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:dcdd57510181477041c184ca8e3087ad93965fd92fe3357b1be5d73986e805ae",
-      "tlr": "Context/setup",
-      "lane": "audit",
-      "owner": "ops"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".github/workflows",
-      "problem": "high-risk repo has no explicit security lane",
-      "agent_fix": "add a dedicated security lane with secret scanning, dependency review, and workflow linting",
-      "evidence": [
-        "no security lane markers found"
-      ],
-      "check_id": "HLT-009-GENERATED-SECURITY:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:c249be982d975721833fe396cdfff422f53a2d61819df881968fba63fdd6b9bf",
-      "rule_id": "HLT-009-GENERATED-SECURITY",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
-      "owner": "ops"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".github/workflows",
-      "problem": "no secret or dependency scanning was found in CI",
-      "agent_fix": "add secret scanning, dependency review, and SBOM or provenance checks to CI",
-      "evidence": [
-        "no CI scan markers found"
-      ],
-      "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:2e22551cbdbd8da1f6fedd2d509dba064990dc4b1505df71609f431d11901099",
-      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
-      "owner": "ops"
-    },
-    {
-      "severity": "medium",
       "category": "security",
       "path": ".github/workflows/jankurai.yml",
-      "problem": "`Security and supply-chain posture` scored 26 below the standard floor of 85",
+      "problem": "`Security and supply-chain posture` scored 80 below the standard floor of 85",
       "agent_fix": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
       "evidence": [
         "lockfile present",
-        "rust bad-behavior advisory signals: 1",
-        "ci bad-behavior hard findings: 1",
-        "no explicit security lane found"
+        "secret or dependency scan tooling found",
+        "provenance/SBOM tooling found",
+        "workflow linting tooling found"
       ],
       "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "workflow-command",
       "rerun_command": "just security",
-      "fingerprint": "sha256:f3159de35424c84d26d4ec2b5fc9e9d47629e07b5b977f46144d610ba3c07fa8",
+      "fingerprint": "sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd",
       "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
       "tlr": "Security, secrets, agency",
       "lane": "security",
       "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
       "owner": "ops"
-    },
-    {
-      "severity": "high",
-      "category": "security",
-      "path": ".gitlab-ci.yml",
-      "problem": "workflow job is missing timeout-minutes",
-      "agent_fix": "set an explicit timeout-minutes on each job",
-      "evidence": [
-        "detector=ci.timeout.missing",
-        "path=.gitlab-ci.yml",
-        "line=1",
-        "proof_window=None",
-        "snippet=# permissions: contents: read"
-      ],
-      "check_id": "HLT-034-CI-BAD-BEHAVIOR:security",
-      "hardness": "hard",
-      "confidence": 0.95,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:96971ca14215e742d003c07f7ab655a25fd938ff580d39c1c785ed7556748496",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/testing.md",
-      "owner": "ops",
-      "line": 1,
-      "matched_term": "ci.timeout.missing",
-      "reason": "workflow can run without a checked time bound"
     },
     {
       "severity": "medium",
       "category": "proof",
       "path": "Justfile",
-      "problem": "`Build speed signals` scored 30 below the standard floor of 85",
+      "problem": "`Build speed signals` scored 60 below the standard floor of 85",
       "agent_fix": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
       "evidence": [
+        "build acceleration markers found",
+        "targeted test/build commands found",
         "locked dependency graph present"
       ],
       "check_id": "HLT-018-PERF-CONCURRENCY-DRIFT:proof",
@@ -1383,7 +1284,7 @@
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:5a2a647775dcb2bfabb2b25a7bc50806600cb3d9e0da806eb6ff5379b36f84c5",
+      "fingerprint": "sha256:49dd87b3bb47929ee7676db7afb108c2861b56edf9a1ebe40d26535a1b8717f8",
       "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
       "tlr": "Verification",
       "lane": "fast",
@@ -1392,33 +1293,9 @@
     },
     {
       "severity": "medium",
-      "category": "boundary",
-      "path": "agent/boundaries.toml",
-      "problem": "`Contract and boundary integrity` scored 80 below the standard floor of 85",
-      "agent_fix": "add generated contracts and boundary checks for public APIs, data access, and cross-runtime seams",
-      "evidence": [
-        "contract surface found",
-        "generated contract artifacts found",
-        "boundary manifest present",
-        "all contract sources have generated zone entries"
-      ],
-      "check_id": "HLT-007-HANDWRITTEN-CONTRACT:boundary",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "contract-manifest",
-      "rerun_command": "just fast",
-      "fingerprint": "sha256:903431346d57fc74372397dbc2f24a8cb6be92064e4afaad562725d6db5d272e",
-      "rule_id": "HLT-007-HANDWRITTEN-CONTRACT",
-      "tlr": "Contracts/data",
-      "lane": "contract",
-      "docs_url": "docs/audit-rubric.md#known-vibe-coding-insults",
-      "owner": "agent"
-    },
-    {
-      "severity": "medium",
       "category": "proof",
       "path": "agent/test-map.json",
-      "problem": "`Proof lanes and test routing` scored 70 below the standard floor of 85",
+      "problem": "`Proof lanes and test routing` scored 78 below the standard floor of 85",
       "agent_fix": "route each owned path to a deterministic proof command and make the lane executable in CI",
       "evidence": [
         "one-command setup/validation lane found",
@@ -1431,12 +1308,33 @@
       "confidence": 0.76,
       "evidence_kind": "policy-manifest",
       "rerun_command": "just fast",
-      "fingerprint": "sha256:ed1bf8b5025eb563a50d564ab3725de90df1d0ec221b6655b943787fa3c45ee5",
+      "fingerprint": "sha256:0155ecfa6c63da8a2b499f758c5ca5684c8958d0e5867d6c970116653348c086",
       "rule_id": "HLT-004-UNMAPPED-PROOF",
       "tlr": "Verification",
       "lane": "fast",
       "docs_url": "agent/JANKURAI_STANDARD.md#proof-lanes",
       "owner": "agent"
+    },
+    {
+      "severity": "high",
+      "category": "test",
+      "path": "crates/",
+      "problem": "Rust surface lacks required property and/or integration tests",
+      "agent_fix": "add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`",
+      "evidence": [
+        "Rust surface detected"
+      ],
+      "check_id": "HLT-008-FALSE-GREEN-RISK:test",
+      "hardness": "hard",
+      "confidence": 0.88,
+      "evidence_kind": "test",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:8ece7234070a20910736663e65a530625acd16dac7fa57476cfc7c9a74bd745c",
+      "rule_id": "HLT-008-FALSE-GREEN-RISK",
+      "tlr": "Verification",
+      "lane": "fast",
+      "docs_url": "docs/testing.md",
+      "owner": "tools"
     },
     {
       "severity": "high",
@@ -1464,6 +1362,31 @@
     },
     {
       "severity": "medium",
+      "category": "context",
+      "path": "crates/domain/",
+      "problem": "reference-profile cell `domain` lacks local AGENTS.md guidance",
+      "agent_fix": "add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance",
+      "evidence": [
+        "canonical_path=crates/domain/",
+        "detected_paths=crates/domain",
+        "guidance_status=missing",
+        "owner=crates/domain",
+        "proof_lane=unit / property tests"
+      ],
+      "check_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP:context",
+      "hardness": "soft",
+      "confidence": 0.88,
+      "evidence_kind": "repository-scan",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:ebaac61ee5fba5342b63308e8c7af81e30c2c534eccade909047b0ba965f3d93",
+      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
+      "tlr": "Context/setup",
+      "lane": "fast",
+      "docs_url": "docs/audit-rubric.md#required-shape",
+      "owner": "workspace"
+    },
+    {
+      "severity": "medium",
       "category": "data",
       "path": "db/",
       "problem": "`Data truth and workflow safety` scored 50 below the standard floor of 85",
@@ -1482,29 +1405,6 @@
       "lane": "db",
       "docs_url": "docs/audit-rubric.md#required-shape",
       "owner": "tools"
-    },
-    {
-      "severity": "high",
-      "category": "release",
-      "path": "docs/release.md",
-      "problem": "release management structure is incomplete",
-      "agent_fix": "add a release control surface with version source, changelog, release process docs, CI or script evidence, integrity/provenance evidence, and rollback guidance",
-      "evidence": [
-        "release structure missing: changelog"
-      ],
-      "check_id": "HLT-025-RELEASE-READINESS-GAP:release",
-      "hardness": "hard",
-      "confidence": 0.88,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just check",
-      "fingerprint": "sha256:410c4c8174e6d12f0ea22c726b80078696b970b71c5f85655d03f70ed8653a59",
-      "rule_id": "HLT-025-RELEASE-READINESS-GAP",
-      "tlr": "Verification",
-      "lane": "release",
-      "docs_url": "docs/testing.md",
-      "owner": "standard",
-      "matched_term": "release structure",
-      "reason": "launch gates need artifact-backed release evidence"
     },
     {
       "severity": "medium",
@@ -1550,19 +1450,32 @@
       "owner": "standard",
       "matched_term": "budget",
       "reason": "unbounded paid work needs budgets and stop conditions"
+    },
+    {
+      "severity": "high",
+      "category": "release",
+      "path": "docs/testing.md",
+      "problem": "release readiness is claimed without complete proof artifacts",
+      "agent_fix": "add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls",
+      "evidence": [
+        "release language found without full launch-gate evidence"
+      ],
+      "check_id": "HLT-025-RELEASE-READINESS-GAP:release",
+      "hardness": "hard",
+      "confidence": 0.88,
+      "evidence_kind": "workflow-command",
+      "rerun_command": "just check",
+      "fingerprint": "sha256:0f21fe749a193e4585d996dc6d063b41115e23a172c09ba76bba9b549301861b",
+      "rule_id": "HLT-025-RELEASE-READINESS-GAP",
+      "tlr": "Verification",
+      "lane": "release",
+      "docs_url": "docs/testing.md",
+      "owner": "standard",
+      "matched_term": "release readiness",
+      "reason": "launch gates need artifact-backed release evidence"
     }
   ],
   "agent_fix_queue": [
-    {
-      "path": "agent/boundaries.toml",
-      "priority": "medium",
-      "rule_id": "HLT-007-HANDWRITTEN-CONTRACT",
-      "tlr": "Contracts/data",
-      "lane": "contract",
-      "owner": "agent",
-      "task": "add generated contracts and boundary checks for public APIs, data access, and cross-runtime seams",
-      "why": "`Contract and boundary integrity` scored 80 below the standard floor of 85"
-    },
     {
       "path": "db/",
       "priority": "medium",
@@ -1574,14 +1487,24 @@
       "why": "`Data truth and workflow safety` scored 50 below the standard floor of 85"
     },
     {
-      "path": "docs/release.md",
+      "path": "crates/",
+      "priority": "high",
+      "rule_id": "HLT-008-FALSE-GREEN-RISK",
+      "tlr": "Verification",
+      "lane": "fast",
+      "owner": "tools",
+      "task": "add `proptest` or equivalent invariant tests plus `tests/` integration coverage routed through `cargo nextest` or `cargo test`",
+      "why": "Rust surface lacks required property and/or integration tests"
+    },
+    {
+      "path": "docs/testing.md",
       "priority": "high",
       "rule_id": "HLT-025-RELEASE-READINESS-GAP",
       "tlr": "Verification",
       "lane": "release",
       "owner": "standard",
-      "task": "add a release control surface with version source, changelog, release process docs, CI or script evidence, integrity/provenance evidence, and rollback guidance",
-      "why": "release management structure is incomplete"
+      "task": "add launch-gate evidence for security, backups, monitoring, rollback, and abuse controls",
+      "why": "release readiness is claimed without complete proof artifacts"
     },
     {
       "path": "Justfile",
@@ -1591,7 +1514,7 @@
       "lane": "fast",
       "owner": "workspace",
       "task": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
-      "why": "`Build speed signals` scored 30 below the standard floor of 85"
+      "why": "`Build speed signals` scored 60 below the standard floor of 85"
     },
     {
       "path": "agent/test-map.json",
@@ -1601,7 +1524,7 @@
       "lane": "fast",
       "owner": "agent",
       "task": "route each owned path to a deterministic proof command and make the lane executable in CI",
-      "why": "`Proof lanes and test routing` scored 70 below the standard floor of 85"
+      "why": "`Proof lanes and test routing` scored 78 below the standard floor of 85"
     },
     {
       "path": "docs/testing.md",
@@ -1634,53 +1557,14 @@
       "why": "`Observability and repair evidence` scored 33 below the standard floor of 85"
     },
     {
-      "path": ".github/workflows",
-      "priority": "high",
-      "tlr": "Context/setup",
-      "lane": "audit",
-      "owner": "ops",
-      "task": "add a CI job that runs `jankurai . --json agent/repo-score.json --md agent/repo-score.md` and uploads both artifacts",
-      "why": "CI does not run the jankurai audit lane"
-    },
-    {
-      "path": ".github/workflows",
-      "priority": "high",
-      "rule_id": "HLT-009-GENERATED-SECURITY",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "add a dedicated security lane with secret scanning, dependency review, and workflow linting",
-      "why": "high-risk repo has no explicit security lane"
-    },
-    {
-      "path": ".github/workflows",
-      "priority": "high",
-      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "add secret scanning, dependency review, and SBOM or provenance checks to CI",
-      "why": "no secret or dependency scanning was found in CI"
-    },
-    {
-      "path": ".gitlab-ci.yml",
-      "priority": "high",
-      "rule_id": "HLT-034-CI-BAD-BEHAVIOR",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "set an explicit timeout-minutes on each job",
-      "why": "workflow job is missing timeout-minutes"
-    },
-    {
-      "path": ".",
+      "path": "crates/domain/",
       "priority": "medium",
-      "rule_id": "HLT-001-DEAD-MARKER",
-      "tlr": "Entropy",
+      "rule_id": "HLT-038-REFERENCE-PROFILE-STRUCTURE-GAP",
+      "tlr": "Context/setup",
       "lane": "fast",
-      "owner": "tools",
-      "task": "split large or ambiguous authored code into smaller semantic modules with focused tests",
-      "why": "`Code shape and semantic surface` scored 75 below the standard floor of 85"
+      "owner": "workspace",
+      "task": "add `crates/domain/AGENTS.md` with owns / forbidden / proof lane guidance",
+      "why": "reference-profile cell `domain` lacks local AGENTS.md guidance"
     },
     {
       "path": ".github/workflows/jankurai.yml",
@@ -1690,7 +1574,7 @@
       "lane": "security",
       "owner": "ops",
       "task": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
-      "why": "`Security and supply-chain posture` scored 26 below the standard floor of 85"
+      "why": "`Security and supply-chain posture` scored 80 below the standard floor of 85"
     }
   ]
 }
