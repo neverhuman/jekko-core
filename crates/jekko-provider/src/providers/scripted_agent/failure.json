@@ -1,0 +1,16 @@
+{
+  "id": "failure",
+  "title": "Scripted provider failure",
+  "tags": ["error", "failure", "deterministic", "no-network"],
+  "provider": "scripted_agent",
+  "model": "failure",
+  "stages": [
+    {
+      "when": "initial",
+      "frames": [
+        { "type": "stream-start", "model": "scripted_agent/failure" },
+        { "type": "error", "message": "scripted_agent/failure: scripted failure for {{last_user_text}}" }
+      ]
+    }
+  ]
+}

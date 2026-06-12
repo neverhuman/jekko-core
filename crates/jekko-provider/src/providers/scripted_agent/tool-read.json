@@ -1,0 +1,64 @@
+{
+  "id": "tool-read",
+  "title": "Read tool loop",
+  "tags": ["tool-call", "read", "deterministic", "no-network"],
+  "provider": "scripted_agent",
+  "model": "tool-read",
+  "stages": [
+    {
+      "when": "initial",
+      "frames": [
+        { "type": "stream-start", "model": "scripted_agent/tool-read" },
+        {
+          "type": "text-delta",
+          "text": "scripted_agent/tool-read: requesting read for {{first_path}}."
+        },
+        {
+          "type": "tool-call",
+          "id": "scenario-read-1",
+          "name": "read",
+          "input": {
+            "filePath": "{{first_path}}",
+            "offset": 1,
+            "limit": 20
+          }
+        },
+        {
+          "type": "usage",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        { "type": "stream-end", "stop_reason": "tool-calls" }
+      ]
+    },
+    {
+      "when": "after-tool-result",
+      "frames": [
+        { "type": "stream-start", "model": "scripted_agent/tool-read" },
+        {
+          "type": "text-delta",
+          "text": "scripted_agent/tool-read: tool result received."
+        },
+        {
+          "type": "metadata",
+          "metadata": {
+            "provider": "scripted_agent",
+            "scenario_id": "tool-read",
+            "deterministic": true,
+            "network": false
+          }
+        },
+        {
+          "type": "usage",
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_read_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        { "type": "stream-end", "stop_reason": "stop" }
+      ]
+    }
+  ]
+}
