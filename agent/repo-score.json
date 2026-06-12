@@ -1,17 +1,17 @@
 {
-  "report_fingerprint": "sha256:62655412d1b4e3767e5cc078a8e7c50838694b22cb5f2bc6534e18cf2a27d4ec",
-  "input_fingerprint": "sha256:431013b88fdd45c076cf531b71d288cc261589f493c351d0159931b18ce2a995",
-  "policy_fingerprint": "sha256:93b49ac0ba1aa78be3f9054b8f3c2e8c12e4a9ce4fd495fa425ae92f1b1a30d9",
+  "report_fingerprint": "sha256:5383ac282b9624580a156c6ad2551c0aa21ce2e5199e5d4fe7b25cf14e6e2396",
+  "input_fingerprint": "sha256:3395e10142c3d5150d6b8c5c7add27247eec8767ccee1b87ef06b406166a340c",
+  "policy_fingerprint": "sha256:d3d4e9216bf89c824b97191fc7df61ec421867dd5fd0d7a6c3fb33527d0b403a",
   "manifest_fingerprints": {
-    "owner_map": "sha256:ca6c12f7703143711cc5263d6a2cb20b3ebc8f58d6577118fd0d4f23ba270071",
-    "test_map": "sha256:9577e03516d79e4beb12387b4c15f0eb1aa424b8f5a80611b8322ff79984bfcc",
+    "owner_map": "sha256:c7d381200e2ca2c103cfd6cd03d89d6f4cd19be57573038688efd502fa31e030",
+    "test_map": "sha256:17b5000bb94739df7db1da9dddd6fb809217ecf80fa2b9d058ad5d0e7fac6652",
     "generated_zones": "sha256:e3aaaf8936c46fe38f47d8264f0b90931f9cb74cda08786618a72461bf55e1c7",
     "boundaries": "sha256:e1483b719689bf672bb2be791a8f9056b3110caca263c936a0d368f526c84174",
     "proof_lanes": "sha256:93f0fb25b35cda8ac7f89b97d578749c3dcca83d92605ae9abfea1c4f6b15293",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781216326",
+  "generated_at": "1781223429",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,23 +25,23 @@
   "conformance_decision": "pass",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781216326",
-  "started_at": "1781216326",
-  "elapsed_ms": 74,
+  "run_id": "1781223429",
+  "started_at": "1781223429",
+  "elapsed_ms": 237,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 86,
-  "raw_score": 86,
+  "score": 87,
+  "raw_score": 87,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
     "hard_findings": 0,
-    "soft_findings": 2,
+    "soft_findings": 1,
     "ratchet": {
-      "baseline_score": 86,
+      "baseline_score": 87,
       "allowed_drop": 0,
       "passed": true,
       "score_delta": 0,
@@ -54,7 +54,7 @@
     }
   },
   "git": {
-    "head": "6b26ecd",
+    "head": "b03368e",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -327,14 +327,15 @@
     {
       "name": "Security and supply-chain posture",
       "weight": 12,
-      "score": 80,
-      "weighted_points": 9.6,
+      "score": 86,
+      "weighted_points": 10.32,
       "evidence": [
         "lockfile present",
         "secret or dependency scan tooling found",
         "provenance/SBOM tooling found",
         "workflow linting tooling found",
         "security lane present",
+        "canonical security lane wrapper present",
         "agent-readiness audit gate found in CI",
         "rust bad-behavior advisory signals: 1",
         "secret scanning command is operational"
@@ -384,12 +385,13 @@
     {
       "name": "Context economy and agent instructions",
       "weight": 7,
-      "score": 93,
-      "weighted_points": 6.51,
+      "score": 100,
+      "weighted_points": 7.0,
       "evidence": [
         "root `AGENTS.md` present",
         "root `AGENTS.md` stays short",
         "machine-readable routing artifacts present",
+        "thin IDE/agent adapters are present",
         "local instruction files present",
         "root README routes to the right docs",
         "core agent-readable docs present"
@@ -448,7 +450,10 @@
     "has_rendered_ux_lane": true,
     "missing_categories": [],
     "evidence": {
-      "accessibility": [],
+      "accessibility": [
+        "agent/repo-score.json",
+        "agent/repo-score.md"
+      ],
       "api_mocks": [],
       "artifact_backed_proof": [
         "agent/ux-qa.toml"
@@ -459,7 +464,9 @@
       ],
       "layout_stability": [],
       "playwright_visual": [],
-      "storybook": [],
+      "storybook": [
+        "agent/repo-score.json"
+      ],
       "visual_review": []
     }
   },
@@ -987,7 +994,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-11T22:18:46.603687022+00:00",
+    "generated_at": "2026-06-12T00:17:08.997178638+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
     "status": "review",
@@ -1025,7 +1032,7 @@
       ]
     },
     "summary": {
-      "files_scanned": 58,
+      "files_scanned": 68,
       "files_considered": 2,
       "active_files": 2,
       "exact_file_classes": 0,
@@ -1324,30 +1331,6 @@
   "findings": [
     {
       "severity": "medium",
-      "category": "security",
-      "path": ".github/workflows/jankurai.yml",
-      "problem": "`Security and supply-chain posture` scored 80 below the standard floor of 85",
-      "agent_fix": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
-      "evidence": [
-        "lockfile present",
-        "secret or dependency scan tooling found",
-        "provenance/SBOM tooling found",
-        "workflow linting tooling found"
-      ],
-      "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
-      "hardness": "soft",
-      "confidence": 0.76,
-      "evidence_kind": "workflow-command",
-      "rerun_command": "just security",
-      "fingerprint": "sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd",
-      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
-      "owner": "ops"
-    },
-    {
-      "severity": "medium",
       "category": "observability",
       "path": "docs/testing.md",
       "problem": "`Observability and repair evidence` scored 73 below the standard floor of 85",
@@ -1381,16 +1364,6 @@
       "owner": "standard",
       "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
       "why": "`Observability and repair evidence` scored 73 below the standard floor of 85"
-    },
-    {
-      "path": ".github/workflows/jankurai.yml",
-      "priority": "medium",
-      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
-      "tlr": "Security, secrets, agency",
-      "lane": "security",
-      "owner": "ops",
-      "task": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
-      "why": "`Security and supply-chain posture` scored 80 below the standard floor of 85"
     }
   ]
 }
