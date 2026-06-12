@@ -1,17 +1,17 @@
 {
-  "report_fingerprint": "sha256:5383ac282b9624580a156c6ad2551c0aa21ce2e5199e5d4fe7b25cf14e6e2396",
-  "input_fingerprint": "sha256:3395e10142c3d5150d6b8c5c7add27247eec8767ccee1b87ef06b406166a340c",
-  "policy_fingerprint": "sha256:d3d4e9216bf89c824b97191fc7df61ec421867dd5fd0d7a6c3fb33527d0b403a",
+  "report_fingerprint": "sha256:7fde49b26400442432036f477724321eca6f7d77e76bc5297a3ed35dd238dd73",
+  "input_fingerprint": "sha256:617ac26d1e3f4af3b67b2c8cbdcbdcf9c9799cd768896585a2406f84e9c46d21",
+  "policy_fingerprint": "sha256:2e02fe1c1919de94a47a99164c962683a934c73ca5bb30bec62384f7b17fe742",
   "manifest_fingerprints": {
-    "owner_map": "sha256:c7d381200e2ca2c103cfd6cd03d89d6f4cd19be57573038688efd502fa31e030",
-    "test_map": "sha256:17b5000bb94739df7db1da9dddd6fb809217ecf80fa2b9d058ad5d0e7fac6652",
-    "generated_zones": "sha256:e3aaaf8936c46fe38f47d8264f0b90931f9cb74cda08786618a72461bf55e1c7",
-    "boundaries": "sha256:e1483b719689bf672bb2be791a8f9056b3110caca263c936a0d368f526c84174",
-    "proof_lanes": "sha256:93f0fb25b35cda8ac7f89b97d578749c3dcca83d92605ae9abfea1c4f6b15293",
+    "owner_map": "sha256:b144f05342c488ae636cfc91f187c24d606f69d20cfaf49188f0fd3d1f6315f3",
+    "test_map": "sha256:a075ce1906ec5b0bbd45c88ebdace15dd5e1e535f244646d77c2426958e7072b",
+    "generated_zones": "sha256:d2532f43a83ae3354aaf6f9a0da7d04f9da73155a8c16eeb4f90ecd646f0d1a2",
+    "boundaries": "sha256:2484a7c19b3a44402c72081e2e6bcf0d74bcc1125d073f07a7392c250068b581",
+    "proof_lanes": "sha256:814bb136a5b3156828133b2ea84b438315c1347841369fa5eb5c067daf66a067",
     "standard_version": "sha256:27e5d92b64d86aacffcf8461e47e810188bca4716aaa6a2d1f74140d65ad220e"
   },
   "dirty_worktree": true,
-  "generated_at": "1781223429",
+  "generated_at": "1781228663",
   "schema_url": "schemas/repo-score.schema.json",
   "standard": "jankurai",
   "standard_version": "0.9.0",
@@ -25,23 +25,23 @@
   "conformance_decision": "pass",
   "conformance_blockers": [],
   "repo": ".",
-  "run_id": "1781223429",
-  "started_at": "1781223429",
-  "elapsed_ms": 237,
+  "run_id": "1781228663",
+  "started_at": "1781228663",
+  "elapsed_ms": 4784,
   "scope": {
     "mode": "full",
     "paths": []
   },
-  "score": 87,
-  "raw_score": 87,
+  "score": 85,
+  "raw_score": 85,
   "decision": {
     "status": "advisory",
     "minimum_score": 85,
     "passed": true,
     "hard_findings": 0,
-    "soft_findings": 1,
+    "soft_findings": 24,
     "ratchet": {
-      "baseline_score": 87,
+      "baseline_score": 85,
       "allowed_drop": 0,
       "passed": true,
       "score_delta": 0,
@@ -54,7 +54,7 @@
     }
   },
   "git": {
-    "head": "b03368e",
+    "head": "5d21365",
     "base": null,
     "changed_files": 0,
     "mode": "full",
@@ -63,14 +63,8 @@
   "policy": {
     "path": "./agent/audit-policy.toml",
     "minimum_score": 85,
-    "fail_on": [
-      "critical",
-      "high"
-    ],
-    "advisory_on": [
-      "medium",
-      "low"
-    ],
+    "fail_on": [],
+    "advisory_on": [],
     "mode": "advisory",
     "standard_version": "0.9.0",
     "auditor_version": "1.6.10",
@@ -276,8 +270,6 @@
         "owner map present",
         "test/proof routing map present",
         "local `AGENTS.md` file(s)",
-        "reference-profile cell `domain` is canonical",
-        "reference-profile cell `domain` has local AGENTS.md guidance",
         "reference-profile cell `contracts` is canonical",
         "reference-profile cell `contracts` has local AGENTS.md guidance",
         "reference-profile cell `db` is canonical",
@@ -293,12 +285,11 @@
     {
       "name": "Contract and boundary integrity",
       "weight": 13,
-      "score": 98,
-      "weighted_points": 12.74,
+      "score": 88,
+      "weighted_points": 11.44,
       "evidence": [
         "contract surface found",
         "generated contract artifacts found",
-        "polyglot boundary layout present",
         "boundary manifest present",
         "Rust typed boundary helpers found",
         "all contract sources have generated zone entries"
@@ -313,7 +304,6 @@
       "evidence": [
         "one-command setup/validation lane found",
         "deterministic fast lane found",
-        "test runner present in automation surface",
         "GitHub workflow files present",
         "test/proof routing map present",
         "jankurai audit lane found in CI",
@@ -327,17 +317,16 @@
     {
       "name": "Security and supply-chain posture",
       "weight": 12,
-      "score": 86,
-      "weighted_points": 10.32,
+      "score": 80,
+      "weighted_points": 9.6,
       "evidence": [
         "lockfile present",
         "secret or dependency scan tooling found",
         "provenance/SBOM tooling found",
         "workflow linting tooling found",
         "security lane present",
-        "canonical security lane wrapper present",
         "agent-readiness audit gate found in CI",
-        "rust bad-behavior advisory signals: 1",
+        "rust bad-behavior advisory signals: 732",
         "secret scanning command is operational"
       ],
       "notes": []
@@ -345,13 +334,13 @@
     {
       "name": "Code shape and semantic surface",
       "weight": 12,
-      "score": 90,
-      "weighted_points": 10.8,
+      "score": 80,
+      "weighted_points": 9.6,
       "evidence": [
-        "largest authored code file: crates/domain/src/lib.rs (57 LOC)",
-        "copy-code advisory classes found: 1 (advisory only, no score impact)",
-        "authored code stays below hard LOC limits with no shape markers",
-        "rust bad-behavior advisory signals: 1",
+        "largest authored code file: crates/jekko-provider/src/setup.rs (492 LOC)",
+        "most code files stay under 300 LOC",
+        "copy-code advisory classes found: 22 (advisory only, no score impact)",
+        "rust bad-behavior advisory signals: 732",
         "no hard bad-behavior findings across detector-backed language families"
       ],
       "notes": []
@@ -359,28 +348,35 @@
     {
       "name": "Data truth and workflow safety",
       "weight": 8,
-      "score": 85,
-      "weighted_points": 6.8,
+      "score": 100,
+      "weighted_points": 8.0,
       "evidence": [
         "database surface present",
         "structured db boundary manifest present",
         "db boundary routes roots, migrations, and constraints",
-        "migration directory present"
+        "migration directory present",
+        "constraint or RLS language found",
+        "db policy docs describe constraints and rollback safety"
       ],
       "notes": []
     },
     {
       "name": "Observability and repair evidence",
       "weight": 8,
-      "score": 73,
-      "weighted_points": 5.84,
+      "score": 98,
+      "weighted_points": 7.84,
       "evidence": [
+        "observability libraries or patterns found",
+        "diagnostic shaping hints found",
         "ops/observability directory present",
+        "repair receipts or raw artifact language found",
         "agent-friendly exception pattern found",
         "repair-hint and receipt convention are documented",
         "repair receipt guidance is documented"
       ],
-      "notes": []
+      "notes": [
+        "free-form logging appears in scope"
+      ]
     },
     {
       "name": "Context economy and agent instructions",
@@ -401,12 +397,12 @@
     {
       "name": "Jankurai tool adoption and CI replacement",
       "weight": 7,
-      "score": 17,
-      "weighted_points": 1.19,
+      "score": 25,
+      "weighted_points": 1.75,
       "evidence": [
         "control-plane files present",
-        "applicable=15",
-        "configured=5",
+        "applicable=16",
+        "configured=12",
         "ci_evidence=0",
         "artifact_verified=0"
       ],
@@ -432,15 +428,10 @@
     {
       "name": "Build speed signals",
       "weight": 4,
-      "score": 95,
-      "weighted_points": 3.8,
+      "score": 30,
+      "weighted_points": 1.2,
       "evidence": [
-        "build acceleration markers found",
-        "targeted test/build commands found",
-        "locked dependency graph present",
-        "CI cache hint found",
-        "fast lane uses targeted commands and target-only audit artifacts",
-        "explicit cache marker plus narrow per-package target found"
+        "locked dependency graph present"
       ],
       "notes": []
     }
@@ -451,12 +442,17 @@
     "missing_categories": [],
     "evidence": {
       "accessibility": [
+        ".jankurai/repo-score.json",
         "agent/repo-score.json",
         "agent/repo-score.md"
       ],
       "api_mocks": [],
       "artifact_backed_proof": [
-        "agent/ux-qa.toml"
+        "agent/ux-qa.toml",
+        "crates/jekko-core/src/config/sections.rs",
+        "crates/jekko-runtime/src/daemon/super_reasoning/policies.rs",
+        "crates/jekko-server/Cargo.toml",
+        "crates/jekko-server/src/app.rs"
       ],
       "design_tokens": [],
       "geometry_runtime": [
@@ -465,6 +461,7 @@
       "layout_stability": [],
       "playwright_visual": [],
       "storybook": [
+        ".jankurai/repo-score.json",
         "agent/repo-score.json"
       ],
       "visual_review": []
@@ -472,8 +469,8 @@
   },
   "tool_adoption": {
     "control_plane_present": true,
-    "applicable_count": 15,
-    "configured_count": 5,
+    "applicable_count": 16,
+    "configured_count": 12,
     "ci_evidence_count": 0,
     "artifact_verified_count": 0,
     "replaced_count": 0,
@@ -481,7 +478,7 @@
       {
         "id": "audit-ci",
         "category": "audit",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -489,7 +486,7 @@
           "ad hoc score gates"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -505,7 +502,7 @@
       {
         "id": "proof-routing",
         "category": "proof",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -513,7 +510,7 @@
           "manual proof receipts"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -532,16 +529,16 @@
         "category": "proof",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual changed-surface routing",
           "ad hoc proof obligation lists"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai proofbind verify . --changed-from origin/main",
@@ -556,16 +553,16 @@
         "category": "proof",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "line-only coverage review",
           "manual in-diff mutation review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai proofmark rust . --obligations target/jankurai/proofbind/obligations.json",
@@ -602,7 +599,7 @@
       {
         "id": "security",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
         "status": "configured",
         "replaced_tools": [
@@ -611,7 +608,7 @@
           "SBOM/provenance"
         ],
         "evidence": [
-          "mode=auto",
+          "mode=advisory",
           "tool-adoption config entry present"
         ],
         "missing": [
@@ -626,19 +623,19 @@
       {
         "id": "ci-bad-behavior",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "mutable workflow refs",
           "secret echo/debug workflow checks",
           "non-blocking security scans"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -650,19 +647,19 @@
       {
         "id": "git-bad-behavior",
         "category": "audit",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "destructive git automation",
           "force-push release scripts",
           "hidden stash-based state"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -676,17 +673,17 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual release checklist",
           "ad hoc tag and artifact review",
           "manual provenance review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "cargo test -p jankurai --test language_bad_behavior",
@@ -720,15 +717,18 @@
         "id": "db-migration-analyze",
         "category": "db",
         "mode": "auto",
-        "applicable": false,
-        "status": "not_applicable",
+        "applicable": true,
+        "status": "missing",
         "replaced_tools": [
           "manual migration review"
         ],
         "evidence": [
           "mode=auto"
         ],
-        "missing": [],
+        "missing": [
+          "agent/tool-adoption.toml entry",
+          "CI command evidence"
+        ],
         "local_command": "jankurai migrate . --analyze --json target/jankurai/migration-report.json",
         "ci_command": "jankurai migrate . --analyze --json target/jankurai/migration-report.json",
         "artifact_paths": [
@@ -740,16 +740,16 @@
         "category": "contract",
         "mode": "auto",
         "applicable": true,
-        "status": "configured",
+        "status": "missing",
         "replaced_tools": [
           "handwritten contract drift checks",
           "openapi diff"
         ],
         "evidence": [
-          "mode=auto",
-          "tool-adoption config entry present"
+          "mode=auto"
         ],
         "missing": [
+          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -868,17 +868,17 @@
       {
         "id": "agent-tool-supply",
         "category": "security",
-        "mode": "auto",
+        "mode": "advisory",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual MCP/tool trust review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=advisory",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -893,15 +893,15 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual launch checklist"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -916,15 +916,15 @@
         "category": "release",
         "mode": "auto",
         "applicable": true,
-        "status": "missing",
+        "status": "configured",
         "replaced_tools": [
           "manual spend review"
         ],
         "evidence": [
-          "mode=auto"
+          "mode=auto",
+          "tool-adoption config entry present"
         ],
         "missing": [
-          "agent/tool-adoption.toml entry",
           "CI command evidence"
         ],
         "local_command": "jankurai audit . --mode advisory --json .jankurai/repo-score.json --md .jankurai/repo-score.md",
@@ -936,7 +936,7 @@
       }
     ],
     "evidence": {
-      "applicable_count": 15,
+      "applicable_count": 16,
       "applicable_tools": [
         "audit-ci",
         "proof-routing",
@@ -947,6 +947,7 @@
         "ci-bad-behavior",
         "git-bad-behavior",
         "release-bad-behavior",
+        "db-migration-analyze",
         "contract-drift",
         "rust-witness",
         "authz-matrix",
@@ -959,13 +960,20 @@
       "ci_evidence_count": 0,
       "ci_evidence_tools": [],
       "config_present": true,
-      "configured_count": 5,
+      "configured_count": 12,
       "configured_tools": [
         "audit-ci",
         "proof-routing",
+        "proofbind",
+        "proofmark-rust",
         "security",
-        "contract-drift",
-        "rust-witness"
+        "ci-bad-behavior",
+        "git-bad-behavior",
+        "release-bad-behavior",
+        "rust-witness",
+        "agent-tool-supply",
+        "release-readiness",
+        "cost-budget"
       ],
       "control_plane_present": true
     },
@@ -979,6 +987,7 @@
       "ci-bad-behavior",
       "git-bad-behavior",
       "release-bad-behavior",
+      "db-migration-analyze",
       "contract-drift",
       "rust-witness",
       "authz-matrix",
@@ -994,7 +1003,7 @@
   "copy_code": {
     "schema_version": "1.1.0",
     "generated_by": "jankurai copy-code",
-    "generated_at": "2026-06-12T00:17:08.997178638+00:00",
+    "generated_at": "2026-06-12T01:44:19.040157124+00:00",
     "repo": ".",
     "auditor_version": "1.6.10",
     "status": "review",
@@ -1032,61 +1041,952 @@
       ]
     },
     "summary": {
-      "files_scanned": 68,
-      "files_considered": 2,
-      "active_files": 2,
+      "files_scanned": 439,
+      "files_considered": 233,
+      "active_files": 233,
       "exact_file_classes": 0,
       "hard_classes": 0,
-      "warning_classes": 1,
+      "warning_classes": 22,
       "hard_instances": 0,
-      "warning_instances": 3,
-      "duplicate_lines": 1,
-      "duplicate_tokens": 2,
-      "duplicate_bytes": 20,
-      "total_redundant_lines": 2,
-      "total_redundant_tokens": 4,
-      "total_redundant_bytes": 40
+      "warning_instances": 66,
+      "duplicate_lines": 72,
+      "duplicate_tokens": 256,
+      "duplicate_bytes": 2068,
+      "total_redundant_lines": 110,
+      "total_redundant_tokens": 353,
+      "total_redundant_bytes": 3251
     },
     "classes": [
       {
-        "id": "copy-code-body-rust-0a76d27a920f262f",
+        "id": "copy-code-body-rust-4dad8a7c2e765d0f",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 24,
+        "duplicate_tokens": 86,
+        "duplicate_bytes": 659,
+        "instance_count": 2,
+        "total_redundant_lines": 24,
+        "total_redundant_tokens": 86,
+        "total_redundant_bytes": 659,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "2fdc3aa059248577",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/file.rs",
+            "language": "rust",
+            "start_line": 140,
+            "end_line": 164,
+            "unit_name": "glob_segment"
+          },
+          {
+            "path": "crates/jekko-runtime/src/permission.rs",
+            "language": "rust",
+            "start_line": 269,
+            "end_line": 293,
+            "unit_name": "wildcard_match"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-683bfa7cecf1bcc7",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "execute",
+        "duplicate_lines": 4,
+        "duplicate_tokens": 8,
+        "duplicate_bytes": 112,
+        "instance_count": 6,
+        "total_redundant_lines": 20,
+        "total_redundant_tokens": 40,
+        "total_redundant_bytes": 560,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "3d0dfd355a1937a8",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/tool/edit/mod.rs",
+            "language": "rust",
+            "start_line": 62,
+            "end_line": 66,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/read.rs",
+            "language": "rust",
+            "start_line": 55,
+            "end_line": 59,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/task.rs",
+            "language": "rust",
+            "start_line": 52,
+            "end_line": 56,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/webfetch.rs",
+            "language": "rust",
+            "start_line": 94,
+            "end_line": 98,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/websearch.rs",
+            "language": "rust",
+            "start_line": 83,
+            "end_line": 87,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/write.rs",
+            "language": "rust",
+            "start_line": 48,
+            "end_line": 52,
+            "unit_name": "execute"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-38267ec2856e8316",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "days_from_epoch_to_year",
+        "duplicate_lines": 12,
+        "duplicate_tokens": 33,
+        "duplicate_bytes": 279,
+        "instance_count": 2,
+        "total_redundant_lines": 12,
+        "total_redundant_tokens": 33,
+        "total_redundant_bytes": 279,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "471deafec9938ce2",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-store/build.rs",
+            "language": "rust",
+            "start_line": 197,
+            "end_line": 209,
+            "unit_name": "days_from_epoch_to_year"
+          },
+          {
+            "path": "crates/jekko-store/src/migration.rs",
+            "language": "rust",
+            "start_line": 237,
+            "end_line": 249,
+            "unit_name": "days_from_epoch_to_year"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-e31c563543844992",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "schema",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 4,
+        "duplicate_bytes": 45,
+        "instance_count": 9,
+        "total_redundant_lines": 8,
+        "total_redundant_tokens": 32,
+        "total_redundant_bytes": 360,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "8e105c7ae75e3ece",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/tool/bash.rs",
+            "language": "rust",
+            "start_line": 45,
+            "end_line": 46,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/edit/mod.rs",
+            "language": "rust",
+            "start_line": 58,
+            "end_line": 59,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/glob.rs",
+            "language": "rust",
+            "start_line": 44,
+            "end_line": 45,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/grep.rs",
+            "language": "rust",
+            "start_line": 44,
+            "end_line": 45,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/read.rs",
+            "language": "rust",
+            "start_line": 51,
+            "end_line": 52,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/task.rs",
+            "language": "rust",
+            "start_line": 48,
+            "end_line": 49,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/webfetch.rs",
+            "language": "rust",
+            "start_line": 90,
+            "end_line": 91,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/websearch.rs",
+            "language": "rust",
+            "start_line": 79,
+            "end_line": 80,
+            "unit_name": "schema"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/write.rs",
+            "language": "rust",
+            "start_line": 44,
+            "end_line": 45,
+            "unit_name": "schema"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-ce332681ebec6ab0",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "execute",
+        "duplicate_lines": 4,
+        "duplicate_tokens": 8,
+        "duplicate_bytes": 111,
+        "instance_count": 3,
+        "total_redundant_lines": 8,
+        "total_redundant_tokens": 16,
+        "total_redundant_bytes": 222,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "a90b0b3f8ab5bcde",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/tool/bash.rs",
+            "language": "rust",
+            "start_line": 49,
+            "end_line": 53,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/glob.rs",
+            "language": "rust",
+            "start_line": 48,
+            "end_line": 52,
+            "unit_name": "execute"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/grep.rs",
+            "language": "rust",
+            "start_line": 48,
+            "end_line": 52,
+            "unit_name": "execute"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-6945669db995c77a",
         "kind": "exact_unit_different_name",
         "severity": "warning",
         "confidence": "medium",
         "language": "rust",
         "duplicate_lines": 1,
-        "duplicate_tokens": 2,
-        "duplicate_bytes": 20,
-        "instance_count": 3,
-        "total_redundant_lines": 2,
-        "total_redundant_tokens": 4,
-        "total_redundant_bytes": 40,
+        "duplicate_tokens": 4,
+        "duplicate_bytes": 37,
+        "instance_count": 8,
+        "total_redundant_lines": 7,
+        "total_redundant_tokens": 28,
+        "total_redundant_bytes": 259,
         "effective_severity": "warning",
         "hard_fail": false,
-        "fingerprint": "bcf83229c5e78979",
+        "fingerprint": "8d0ba6f35a94ef87",
         "reason": "same body appears under different names across files",
         "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
         "instances": [
           {
-            "path": "crates/domain/src/lib.rs",
+            "path": "crates/jekko-runtime/src/tool/edit/mod.rs",
+            "language": "rust",
+            "start_line": 105,
+            "end_line": 106,
+            "unit_name": "replaces_once"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/edit/mod.rs",
+            "language": "rust",
+            "start_line": 122,
+            "end_line": 123,
+            "unit_name": "errors_on_duplicates_without_replace_all"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/edit/mod.rs",
+            "language": "rust",
+            "start_line": 137,
+            "end_line": 138,
+            "unit_name": "replace_all_works"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/glob.rs",
+            "language": "rust",
+            "start_line": 79,
+            "end_line": 80,
+            "unit_name": "finds_rs_files"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/grep.rs",
+            "language": "rust",
+            "start_line": 79,
+            "end_line": 80,
+            "unit_name": "finds_match"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/read.rs",
+            "language": "rust",
+            "start_line": 105,
+            "end_line": 106,
+            "unit_name": "reads_with_line_numbers"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/read.rs",
+            "language": "rust",
+            "start_line": 122,
+            "end_line": 123,
+            "unit_name": "applies_offset_and_limit"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/write.rs",
+            "language": "rust",
+            "start_line": 71,
+            "end_line": 72,
+            "unit_name": "writes_file"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-bd666f8c7d6c6d85",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "cumulative_days_before_month",
+        "duplicate_lines": 5,
+        "duplicate_tokens": 44,
+        "duplicate_bytes": 273,
+        "instance_count": 2,
+        "total_redundant_lines": 5,
+        "total_redundant_tokens": 44,
+        "total_redundant_bytes": 273,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "1d64f45c23d7d213",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-store/build.rs",
+            "language": "rust",
+            "start_line": 190,
+            "end_line": 195,
+            "unit_name": "cumulative_days_before_month"
+          },
+          {
+            "path": "crates/jekko-store/src/migration.rs",
+            "language": "rust",
+            "start_line": 230,
+            "end_line": 235,
+            "unit_name": "cumulative_days_before_month"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-e84266e9b6b27597",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 1,
+        "duplicate_bytes": 19,
+        "instance_count": 5,
+        "total_redundant_lines": 4,
+        "total_redundant_tokens": 4,
+        "total_redundant_bytes": 76,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "9dccbdda34a2078a",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-provider/src/transform/shared.rs",
+            "language": "rust",
+            "start_line": 149,
+            "end_line": 150,
+            "unit_name": "mime_to_modality_known"
+          },
+          {
+            "path": "crates/jekko-runtime/src/agent/executor.rs",
+            "language": "rust",
+            "start_line": 255,
+            "end_line": 256,
+            "unit_name": "jnoccio_router_uses_gateway_model_id"
+          },
+          {
+            "path": "crates/zyal-core/src/forbidden.rs",
+            "language": "rust",
+            "start_line": 107,
+            "end_line": 108,
+            "unit_name": "detects_artifact_shape_marker"
+          },
+          {
+            "path": "crates/zyal-core/src/forbidden.rs",
+            "language": "rust",
+            "start_line": 115,
+            "end_line": 116,
+            "unit_name": "detects_credential_leakage"
+          },
+          {
+            "path": "crates/zyal-core/src/forbidden.rs",
+            "language": "rust",
+            "start_line": 137,
+            "end_line": 138,
+            "unit_name": "clean_text_returns_none"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-04b62bfe705a8d2e",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 2,
+        "duplicate_tokens": 2,
+        "duplicate_bytes": 30,
+        "instance_count": 3,
+        "total_redundant_lines": 4,
+        "total_redundant_tokens": 4,
+        "total_redundant_bytes": 60,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "347b6bc19aac781b",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-provider/src/providers/jnoccio.rs",
+            "language": "rust",
+            "start_line": 28,
+            "end_line": 30,
+            "unit_name": "decode_jnoccio_sse"
+          },
+          {
+            "path": "crates/jekko-provider/src/providers/litellm.rs",
+            "language": "rust",
+            "start_line": 121,
+            "end_line": 123,
+            "unit_name": "decode_litellm_sse"
+          },
+          {
+            "path": "crates/jekko-provider/src/providers/openrouter.rs",
             "language": "rust",
             "start_line": 24,
-            "end_line": 25,
-            "unit_name": "repair_hint"
+            "end_line": 26,
+            "unit_name": "decode_openrouter_sse"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-a38c7998908cf6b7",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "default",
+        "duplicate_lines": 3,
+        "duplicate_tokens": 2,
+        "duplicate_bytes": 27,
+        "instance_count": 2,
+        "total_redundant_lines": 3,
+        "total_redundant_tokens": 2,
+        "total_redundant_bytes": 27,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "a37b8b62e303f86b",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/lib.rs",
+            "language": "rust",
+            "start_line": 132,
+            "end_line": 135,
+            "unit_name": "default"
           },
           {
-            "path": "crates/domain/src/lib.rs",
+            "path": "crates/jekko-runtime/src/session.rs",
             "language": "rust",
-            "start_line": 33,
-            "end_line": 34,
-            "unit_name": "common_fixes"
+            "start_line": 182,
+            "end_line": 185,
+            "unit_name": "default"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-00417a3514aef289",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "is_leap_year",
+        "duplicate_lines": 2,
+        "duplicate_tokens": 9,
+        "duplicate_bytes": 61,
+        "instance_count": 2,
+        "total_redundant_lines": 2,
+        "total_redundant_tokens": 9,
+        "total_redundant_bytes": 61,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "a17893b45ca1ed92",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-store/build.rs",
+            "language": "rust",
+            "start_line": 186,
+            "end_line": 188,
+            "unit_name": "is_leap_year"
           },
           {
-            "path": "crates/domain/src/lib.rs",
+            "path": "crates/jekko-store/src/migration.rs",
             "language": "rust",
-            "start_line": 50,
-            "end_line": 51,
-            "unit_name": "fmt"
+            "start_line": 226,
+            "end_line": 228,
+            "unit_name": "is_leap_year"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-e50fa76f3d18b424",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "from_str",
+        "duplicate_lines": 2,
+        "duplicate_tokens": 3,
+        "duplicate_bytes": 28,
+        "instance_count": 2,
+        "total_redundant_lines": 2,
+        "total_redundant_tokens": 3,
+        "total_redundant_bytes": 28,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "426444315c18a63a",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-core/src/keybind/chord.rs",
+            "language": "rust",
+            "start_line": 106,
+            "end_line": 108,
+            "unit_name": "from_str"
+          },
+          {
+            "path": "crates/jekko-core/src/keybind/set.rs",
+            "language": "rust",
+            "start_line": 62,
+            "end_line": 64,
+            "unit_name": "from_str"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-unit-rust-0c8e42126e7d54f6",
+        "kind": "exact_unit_same_name",
+        "severity": "warning",
+        "confidence": "high",
+        "language": "rust",
+        "unit_name": "default",
+        "duplicate_lines": 2,
+        "duplicate_tokens": 2,
+        "duplicate_bytes": 25,
+        "instance_count": 2,
+        "total_redundant_lines": 2,
+        "total_redundant_tokens": 2,
+        "total_redundant_bytes": 25,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "aa9581d75087cb8d",
+        "reason": "same-name semantic unit copied across multiple files",
+        "recommended_action": "keep the named unit in one owner and call it from the other sites",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/bus.rs",
+            "language": "rust",
+            "start_line": 61,
+            "end_line": 63,
+            "unit_name": "default"
+          },
+          {
+            "path": "crates/jekko-server/src/state.rs",
+            "language": "rust",
+            "start_line": 187,
+            "end_line": 189,
+            "unit_name": "default"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-9241c17461ae66e1",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 9,
+        "duplicate_bytes": 64,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 9,
+        "total_redundant_bytes": 64,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "8ca7db2d1ef74705",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-provider/src/transform/options.rs",
+            "language": "rust",
+            "start_line": 355,
+            "end_line": 356,
+            "unit_name": "openai_sets_store_false"
+          },
+          {
+            "path": "crates/jekko-provider/src/transform/options.rs",
+            "language": "rust",
+            "start_line": 395,
+            "end_line": 396,
+            "unit_name": "openai_provider_options_wraps_under_key"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-48e642fc415746ab",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 9,
+        "duplicate_bytes": 62,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 9,
+        "total_redundant_bytes": 62,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "8ca7db2d1ef74705",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-provider/src/transform/options.rs",
+            "language": "rust",
+            "start_line": 383,
+            "end_line": 384,
+            "unit_name": "azure_sets_store_and_prompt_cache_key"
+          },
+          {
+            "path": "crates/jekko-provider/src/transform/options.rs",
+            "language": "rust",
+            "start_line": 407,
+            "end_line": 408,
+            "unit_name": "azure_provider_options_wraps_under_both_keys"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-55173cda99569eab",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 7,
+        "duplicate_bytes": 51,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 7,
+        "total_redundant_bytes": 51,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "229de883db7fb6ab",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-store/src/daemon/port/graph_model.rs",
+            "language": "rust",
+            "start_line": 131,
+            "end_line": 132,
+            "unit_name": "repo_graph_node_from_row"
+          },
+          {
+            "path": "crates/jekko-store/src/daemon/reasoning/artifacts.rs",
+            "language": "rust",
+            "start_line": 161,
+            "end_line": 162,
+            "unit_name": "reasoning_edge_from_row"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-685dcf132e8b55e5",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 7,
+        "duplicate_bytes": 51,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 7,
+        "total_redundant_bytes": 51,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "dc102bf1771831fb",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-store/src/daemon/reasoning/artifacts.rs",
+            "language": "rust",
+            "start_line": 142,
+            "end_line": 143,
+            "unit_name": "reasoning_artifact_from_row"
+          },
+          {
+            "path": "crates/jekko-store/src/daemon/reasoning/memory.rs",
+            "language": "rust",
+            "start_line": 113,
+            "end_line": 114,
+            "unit_name": "memory_capsule_from_row"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-62c2133742e1bd35",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 6,
+        "duplicate_bytes": 56,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 6,
+        "total_redundant_bytes": 56,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "687782856ade4ad5",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/agent/executor.rs",
+            "language": "rust",
+            "start_line": 136,
+            "end_line": 137,
+            "unit_name": "mock_llm_hook_yields_text_delta"
+          },
+          {
+            "path": "crates/jekko-runtime/src/agent/executor.rs",
+            "language": "rust",
+            "start_line": 197,
+            "end_line": 198,
+            "unit_name": "mock_llm_enabled_requires_exact_one"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-d25b9d888cbb860d",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 6,
+        "duplicate_bytes": 40,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 6,
+        "total_redundant_bytes": 40,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "37edc2238e10a5df",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-store/src/session/part.rs",
+            "language": "rust",
+            "start_line": 79,
+            "end_line": 80,
+            "unit_name": "part_from_row"
+          },
+          {
+            "path": "crates/jekko-store/src/session/session_message.rs",
+            "language": "rust",
+            "start_line": 94,
+            "end_line": 95,
+            "unit_name": "session_message_from_row"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-249cf9b7fd5e9451",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 5,
+        "duplicate_bytes": 27,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 5,
+        "total_redundant_bytes": 27,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "d4f4e258dbc7f960",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-provider/src/transform/variants/efforts.rs",
+            "language": "rust",
+            "start_line": 65,
+            "end_line": 66,
+            "unit_name": "google_thinking_config"
+          },
+          {
+            "path": "crates/jekko-provider/src/transform/variants/efforts.rs",
+            "language": "rust",
+            "start_line": 90,
+            "end_line": 91,
+            "unit_name": "anthropic_static_budgets"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-0217746557fe27eb",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 1,
+        "duplicate_bytes": 11,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 1,
+        "total_redundant_bytes": 11,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "d4f4e258dbc7f960",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-provider/src/transform/variants/efforts.rs",
+            "language": "rust",
+            "start_line": 49,
+            "end_line": 50,
+            "unit_name": "oai_encrypted_efforts"
+          },
+          {
+            "path": "crates/jekko-provider/src/transform/variants/efforts.rs",
+            "language": "rust",
+            "start_line": 78,
+            "end_line": 79,
+            "unit_name": "anthropic_simple_adaptive"
+          }
+        ]
+      },
+      {
+        "id": "copy-code-body-rust-e3b0c44298fc1c14",
+        "kind": "exact_unit_different_name",
+        "severity": "warning",
+        "confidence": "medium",
+        "language": "rust",
+        "duplicate_lines": 1,
+        "duplicate_tokens": 0,
+        "duplicate_bytes": 0,
+        "instance_count": 2,
+        "total_redundant_lines": 1,
+        "total_redundant_tokens": 0,
+        "total_redundant_bytes": 0,
+        "effective_severity": "warning",
+        "hard_fail": false,
+        "fingerprint": "2d7c0733941750b8",
+        "reason": "same body appears under different names across files",
+        "recommended_action": "choose one owner for the shared body or intentionally differentiate the behavior",
+        "instances": [
+          {
+            "path": "crates/jekko-runtime/src/skill.rs",
+            "language": "rust",
+            "start_line": 115,
+            "end_line": 116,
+            "unit_name": "_ensure_used"
+          },
+          {
+            "path": "crates/jekko-runtime/src/tool/mod.rs",
+            "language": "rust",
+            "start_line": 224,
+            "end_line": 225,
+            "unit_name": "_check_store_trait"
           }
         ]
       }
@@ -1098,8 +1998,8 @@
     ]
   },
   "profile_structure": {
-    "applicable_count": 4,
-    "canonical_count": 4,
+    "applicable_count": 3,
+    "canonical_count": 3,
     "noncanonical_count": 0,
     "guidance_missing_count": 0,
     "cells": [
@@ -1138,20 +2038,18 @@
       },
       {
         "id": "domain",
-        "applicable": true,
-        "status": "canonical",
+        "applicable": false,
+        "status": "not_applicable",
         "canonical_path": "crates/domain/",
-        "detected_paths": [
-          "crates/domain"
-        ],
+        "detected_paths": [],
         "aliases": [
           "domain/",
           "core/"
         ],
-        "guidance_status": "present",
+        "guidance_status": "not_required",
         "owner": "crates/domain",
         "proof_lane": "unit / property tests",
-        "agent_fix": "keep `crates/domain/AGENTS.md` aligned with owns / forbidden / proof lane guidance"
+        "agent_fix": "no action"
       },
       {
         "id": "application",
@@ -1282,18 +2180,9 @@
       }
     ],
     "evidence": {
-      "applicable_count": 4,
-      "canonical_count": 4,
+      "applicable_count": 3,
+      "canonical_count": 3,
       "detected_cells": [
-        {
-          "canonical_path": "crates/domain/",
-          "detected_paths": [
-            "crates/domain"
-          ],
-          "guidance_status": "present",
-          "id": "domain",
-          "status": "canonical"
-        },
         {
           "canonical_path": "contracts/",
           "detected_paths": [
@@ -1331,39 +2220,757 @@
   "findings": [
     {
       "severity": "medium",
-      "category": "observability",
-      "path": "docs/testing.md",
-      "problem": "`Observability and repair evidence` scored 73 below the standard floor of 85",
-      "agent_fix": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
+      "category": "shape",
+      "path": ".",
+      "problem": "`Code shape and semantic surface` scored 80 below the standard floor of 85",
+      "agent_fix": "split large or ambiguous authored code into smaller semantic modules with focused tests",
       "evidence": [
-        "ops/observability directory present",
-        "agent-friendly exception pattern found",
-        "repair-hint and receipt convention are documented",
-        "repair receipt guidance is documented"
+        "largest authored code file: crates/jekko-provider/src/setup.rs (492 LOC)",
+        "most code files stay under 300 LOC",
+        "copy-code advisory classes found: 22 (advisory only, no score impact)",
+        "rust bad-behavior advisory signals: 732"
       ],
-      "check_id": "HLT-017-OPAQUE-OBSERVABILITY:observability",
+      "check_id": "HLT-001-DEAD-MARKER:shape",
       "hardness": "soft",
       "confidence": 0.76,
       "evidence_kind": "repository-scan",
-      "rerun_command": "just score",
-      "fingerprint": "sha256:56d676fd1b73a2be8b175b8439d63627e25a1a51e3df3a37d79e519f5ba3f751",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "docs_url": "agent/JANKURAI_STANDARD.md#repair-receipts",
-      "owner": "standard"
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:bc251cee05eb049a76d47b1a3e096bc59baac755674f560e8dcdadd605f288a9",
+      "rule_id": "HLT-001-DEAD-MARKER",
+      "tlr": "Entropy",
+      "lane": "fast",
+      "docs_url": "docs/audit-rubric.md#future-hostile-language-rule",
+      "owner": "tools"
+    },
+    {
+      "severity": "medium",
+      "category": "security",
+      "path": ".github/workflows/jankurai.yml",
+      "problem": "`Security and supply-chain posture` scored 80 below the standard floor of 85",
+      "agent_fix": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
+      "evidence": [
+        "lockfile present",
+        "secret or dependency scan tooling found",
+        "provenance/SBOM tooling found",
+        "workflow linting tooling found"
+      ],
+      "check_id": "HLT-016-SUPPLY-CHAIN-DRIFT:security",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "workflow-command",
+      "rerun_command": "just security",
+      "fingerprint": "sha256:3e21704bc51e05ff9b3194cbc4eea62a77cce19f572ea9056e29ca3ce474c7bd",
+      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
+      "tlr": "Security, secrets, agency",
+      "lane": "security",
+      "docs_url": "docs/audit-rubric.md#top-level-risk-mapping",
+      "owner": "ci-release"
+    },
+    {
+      "severity": "medium",
+      "category": "proof",
+      "path": "Justfile",
+      "problem": "`Build speed signals` scored 30 below the standard floor of 85",
+      "agent_fix": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
+      "evidence": [
+        "locked dependency graph present"
+      ],
+      "check_id": "HLT-018-PERF-CONCURRENCY-DRIFT:proof",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "repository-scan",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:5a2a647775dcb2bfabb2b25a7bc50806600cb3d9e0da806eb6ff5379b36f84c5",
+      "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
+      "tlr": "Verification",
+      "lane": "fast",
+      "docs_url": "docs/testing.md",
+      "owner": "ci-release"
+    },
+    {
+      "severity": "medium",
+      "category": "copy-code",
+      "path": "crates/jekko-core/src/v2/model.rs",
+      "problem": "enum `Status` has 2 divergent definitions across modules where one consistent definition is expected",
+      "agent_fix": "define `Status` once in a shared module and import it everywhere, or reconcile the diverging definitions so one canonical shape is used; redundant variety lets the copies drift apart",
+      "evidence": [
+        "enum `Status` is defined with diverging shapes in 2 modules (crates/jekko-core/src/v2/model.rs:161, crates/jekko-runtime/src/status.rs:18)"
+      ],
+      "check_id": "HLT-046-UNNECESSARY-VARIETY:copy-code",
+      "hardness": "soft",
+      "confidence": 0.88,
+      "evidence_kind": "repository-scan",
+      "rerun_command": "cargo run -p jankurai -- copy-code . --json target/jankurai/copy-code.json --md target/jankurai/copy-code.md",
+      "fingerprint": "sha256:9d504d6630c2fe44003cb72cbe7afe66b3fc9e9da928b97eed1b38764a0857fb",
+      "rule_id": "HLT-046-UNNECESSARY-VARIETY",
+      "tlr": "Maintainability entropy",
+      "lane": "copy-code",
+      "docs_url": "agent/JANKURAI_STANDARD.md#jankurai-pillar-variety-and-canonical-shape",
+      "owner": "core",
+      "line": 161,
+      "matched_term": "unnecessary-variety"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260127222353_familiar_lady_ursula/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260127222353_familiar_lady_ursula/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260127222353_familiar_lady_ursula/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260127222353_familiar_lady_ursula/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:07ceb174972f0832b48a3a110e9e0862efd5460d3f30ae14f944a84444ba25b2",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260127222353_familiar_lady_ursula/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260127222353_familiar_lady_ursula/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260127222353_familiar_lady_ursula/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260127222353_familiar_lady_ursula/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:79b94e335731140d341fa94cafe410b6161c9ea45f4adfdbad25c4e4aacf8100",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260127222353_familiar_lady_ursula/snapshot.json",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260127222353_familiar_lady_ursula/snapshot.json` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260127222353_familiar_lady_ursula/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260127222353_familiar_lady_ursula/snapshot.json` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:6cff897208aa619787dedd5bc1d19d73924e47941fe1497bbc25231b43f32b3b",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260211171708_add_project_commands/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260211171708_add_project_commands/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260211171708_add_project_commands/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260211171708_add_project_commands/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:559fe8ebbb9d3df791343a69d87962742f1b836ede14c00c1cd86074bb865b3e",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260211171708_add_project_commands/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260211171708_add_project_commands/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260211171708_add_project_commands/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260211171708_add_project_commands/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:4a64f9c7335ab543d2b5bdd8d68ac4378858191d2f82dd2d786d7aace4d8bb4d",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260211171708_add_project_commands/snapshot.json",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260211171708_add_project_commands/snapshot.json` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260211171708_add_project_commands/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260211171708_add_project_commands/snapshot.json` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:b442b2c4487d67d36080cdb928002ba9e4c5e3411c63dfc59a56d910b2c53fb4",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260213144116_wakeful_the_professor/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260213144116_wakeful_the_professor/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260213144116_wakeful_the_professor/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260213144116_wakeful_the_professor/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:52de400ccb638c6f9b62f3fea7cec8d690ec20cb886585c08b1d0ae1973b16ec",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260213144116_wakeful_the_professor/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260213144116_wakeful_the_professor/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260213144116_wakeful_the_professor/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260213144116_wakeful_the_professor/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:14b6060d04623bb0d72b90e4ece2f863a41dc157001712311e4df947df8fdbce",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260213144116_wakeful_the_professor/snapshot.json",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260213144116_wakeful_the_professor/snapshot.json` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260213144116_wakeful_the_professor/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260213144116_wakeful_the_professor/snapshot.json` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:c2e593c14ac4902de509db42898c658d1bf1d058c2242c3ffcf80eda8ac55d94",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260225215848_workspace/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260225215848_workspace/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260225215848_workspace/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260225215848_workspace/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:f6456e7908f14b0559b0e77f2761bf02f740c091a21ec20440cb5d03377bd8b7",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260225215848_workspace/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260225215848_workspace/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260225215848_workspace/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260225215848_workspace/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:64aa529c5e0c4c02eef3710858bb601120ccdb885a0548ea2a772b22180b8e6b",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260225215848_workspace/snapshot.json",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260225215848_workspace/snapshot.json` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260225215848_workspace/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260225215848_workspace/snapshot.json` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:6729cdc343425d1bb89844829777756925810501c9dd195fba85b19ea165374e",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260227213759_add_session_workspace_id/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260227213759_add_session_workspace_id/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260227213759_add_session_workspace_id/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260227213759_add_session_workspace_id/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:8ecf1dbc55791925bef61b1be03e5430f6987bf12088f04f73d5f03f47a6939e",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260227213759_add_session_workspace_id/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260227213759_add_session_workspace_id/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260227213759_add_session_workspace_id/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260227213759_add_session_workspace_id/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:7ee546b38f57c88fa5dba0e6048959083f3990a9e114af0cc91b54644a689af3",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260227213759_add_session_workspace_id/snapshot.json",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260227213759_add_session_workspace_id/snapshot.json` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260227213759_add_session_workspace_id/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260227213759_add_session_workspace_id/snapshot.json` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:216840905e114188cb3cdc7f8e2c0f51c1c8c17ee1e64a8055b2598d0b09f7d5",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260228203230_blue_harpoon/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260228203230_blue_harpoon/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260228203230_blue_harpoon/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260228203230_blue_harpoon/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:18d8ee8161b88953cee78bd218cb91ce6bab998ae3bc6d82f05636b9152ce9a3",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260228203230_blue_harpoon/migration.sql",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260228203230_blue_harpoon/migration.sql` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260228203230_blue_harpoon/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260228203230_blue_harpoon/migration.sql` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:4bba31a1d9c2d8b022a16ec43c86f353b84a2fa6905a272373fd2105415308d9",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260228203230_blue_harpoon/snapshot.json",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260228203230_blue_harpoon/snapshot.json` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260228203230_blue_harpoon/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260228203230_blue_harpoon/snapshot.json` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:e9a7b131d1b10ceb45d2c62f6721dae1048211e2276fee8f6f588ccf441ad3f1",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/20260303231226_add_workspace_fields/meta.toml",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260303231226_add_workspace_fields/meta.toml` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/20260303231226_add_workspace_fields/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/20260303231226_add_workspace_fields/meta.toml` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:2e30bcfd53b007d697c7a6ab98f6a99148f3ac74efe1091d3d64f6849ee78e6e",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
+    },
+    {
+      "severity": "medium",
+      "category": "governance",
+      "path": "db/migrations/README.md",
+      "problem": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/README.md` instead of a regeneration",
+      "agent_fix": "revert the in-place edit to `db/migrations/README.md` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "evidence": [
+        "`db/migrations/README.md` was hand-edited inside declared generated zone `db/migrations/`"
+      ],
+      "check_id": "HLT-045-GENERATED-ZONE-GOVERNANCE:governance",
+      "hardness": "soft",
+      "confidence": 0.76,
+      "evidence_kind": "contract-manifest",
+      "rerun_command": "just fast",
+      "fingerprint": "sha256:5d2fd628372810295d0ae592c0e855a290baacbccc16ee8f140e74b71231a186",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "docs_url": "agent/JANKURAI_STANDARD.md#generated-zones",
+      "owner": "data"
     }
   ],
   "agent_fix_queue": [
     {
-      "path": "docs/testing.md",
+      "path": "db/migrations/20260127222353_familiar_lady_ursula/meta.toml",
       "priority": "medium",
-      "rule_id": "HLT-017-OPAQUE-OBSERVABILITY",
-      "tlr": "Repair",
-      "lane": "observability",
-      "owner": "standard",
-      "task": "add structured errors, telemetry, and repair receipts that tell the next agent where to rerun proof",
-      "why": "`Observability and repair evidence` scored 73 below the standard floor of 85"
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260127222353_familiar_lady_ursula/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260127222353_familiar_lady_ursula/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260127222353_familiar_lady_ursula/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260127222353_familiar_lady_ursula/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260127222353_familiar_lady_ursula/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260127222353_familiar_lady_ursula/snapshot.json",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260127222353_familiar_lady_ursula/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260127222353_familiar_lady_ursula/snapshot.json` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260211171708_add_project_commands/meta.toml",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260211171708_add_project_commands/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260211171708_add_project_commands/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260211171708_add_project_commands/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260211171708_add_project_commands/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260211171708_add_project_commands/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260211171708_add_project_commands/snapshot.json",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260211171708_add_project_commands/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260211171708_add_project_commands/snapshot.json` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260213144116_wakeful_the_professor/meta.toml",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260213144116_wakeful_the_professor/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260213144116_wakeful_the_professor/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260213144116_wakeful_the_professor/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260213144116_wakeful_the_professor/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260213144116_wakeful_the_professor/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260213144116_wakeful_the_professor/snapshot.json",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260213144116_wakeful_the_professor/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260213144116_wakeful_the_professor/snapshot.json` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260225215848_workspace/meta.toml",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260225215848_workspace/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260225215848_workspace/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260225215848_workspace/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260225215848_workspace/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260225215848_workspace/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260225215848_workspace/snapshot.json",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260225215848_workspace/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260225215848_workspace/snapshot.json` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260227213759_add_session_workspace_id/meta.toml",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260227213759_add_session_workspace_id/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260227213759_add_session_workspace_id/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260227213759_add_session_workspace_id/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260227213759_add_session_workspace_id/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260227213759_add_session_workspace_id/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260227213759_add_session_workspace_id/snapshot.json",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260227213759_add_session_workspace_id/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260227213759_add_session_workspace_id/snapshot.json` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260228203230_blue_harpoon/meta.toml",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260228203230_blue_harpoon/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260228203230_blue_harpoon/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260228203230_blue_harpoon/migration.sql",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260228203230_blue_harpoon/migration.sql` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260228203230_blue_harpoon/migration.sql` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260228203230_blue_harpoon/snapshot.json",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260228203230_blue_harpoon/snapshot.json` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260228203230_blue_harpoon/snapshot.json` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/20260303231226_add_workspace_fields/meta.toml",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/20260303231226_add_workspace_fields/meta.toml` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/20260303231226_add_workspace_fields/meta.toml` instead of a regeneration"
+    },
+    {
+      "path": "db/migrations/README.md",
+      "priority": "medium",
+      "rule_id": "HLT-045-GENERATED-ZONE-GOVERNANCE",
+      "tlr": "Contracts/data",
+      "lane": "contract",
+      "owner": "data",
+      "task": "revert the in-place edit to `db/migrations/README.md` and regenerate it from the declared source/command in `agent/generated-zones.toml`; do not patch generated output by hand",
+      "why": "generated zone `db/migrations/` has an uncommitted hand-edit at `db/migrations/README.md` instead of a regeneration"
+    },
+    {
+      "path": "Justfile",
+      "priority": "medium",
+      "rule_id": "HLT-018-PERF-CONCURRENCY-DRIFT",
+      "tlr": "Verification",
+      "lane": "fast",
+      "owner": "ci-release",
+      "task": "add fast deterministic build/test targets, caches, and narrow proof lanes for agent iteration",
+      "why": "`Build speed signals` scored 30 below the standard floor of 85"
+    },
+    {
+      "path": ".",
+      "priority": "medium",
+      "rule_id": "HLT-001-DEAD-MARKER",
+      "tlr": "Entropy",
+      "lane": "fast",
+      "owner": "tools",
+      "task": "split large or ambiguous authored code into smaller semantic modules with focused tests",
+      "why": "`Code shape and semantic surface` scored 80 below the standard floor of 85"
+    },
+    {
+      "path": ".github/workflows/jankurai.yml",
+      "priority": "medium",
+      "rule_id": "HLT-016-SUPPLY-CHAIN-DRIFT",
+      "tlr": "Security, secrets, agency",
+      "lane": "security",
+      "owner": "ci-release",
+      "task": "wire secret, dependency, provenance, and workflow scans into an operational CI lane",
+      "why": "`Security and supply-chain posture` scored 80 below the standard floor of 85"
+    },
+    {
+      "path": "crates/jekko-core/src/v2/model.rs",
+      "priority": "medium",
+      "rule_id": "HLT-046-UNNECESSARY-VARIETY",
+      "tlr": "Maintainability entropy",
+      "lane": "copy-code",
+      "owner": "core",
+      "task": "define `Status` once in a shared module and import it everywhere, or reconcile the diverging definitions so one canonical shape is used; redundant variety lets the copies drift apart",
+      "why": "enum `Status` has 2 divergent definitions across modules where one consistent definition is expected"
     }
   ]
 }
